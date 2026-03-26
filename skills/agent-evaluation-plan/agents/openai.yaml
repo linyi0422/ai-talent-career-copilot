@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agent Evaluation Plan"
+  short_description: "Guide users step by step to produce an AI agent evaluation plan"
