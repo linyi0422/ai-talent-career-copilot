@@ -1,4 +1,4 @@
-# AI-Talent
+# AI For Talent
 
 一个基于 LangGraph 的职业画像与职业规划后端原型。
 
@@ -53,6 +53,29 @@ Agent 1 Profile Interview
 - Agent 6 导出总结
 - Agent 3 / 4 / 5 并行执行
 - `rule` / `deepseek` / `auto` 三种模式
+
+### Product Workflow
+
+文件：
+- `ai_talent/product_workflow.py`
+- `ai_talent/product_evaluation.py`
+- `ai_talent/product_eval_runner.py`
+- `ai_talent/product_report.py`
+- `eval_cases/product_workflow_cases.json`
+- `tests/test_product_workflow.py`
+- `tests/test_product_evaluation.py`
+- `tests/test_product_eval_runner.py`
+- `tests/test_product_report.py`
+
+能力：
+- Intake Agent 信息抽取
+- Narrative Agent 个人叙事生成
+- Workplace Strength Agent 职场优势识别
+- Creator Strength Agent 自媒体优势识别
+- Intake 后三个 Agent 并行执行
+- `rule` / `deepseek` / `auto` 三种模式
+- 报告组装（AITalentReportAssembler）
+- 产品级评测框架与批量评测
 
 ### Evaluation
 
@@ -135,16 +158,28 @@ python -m unittest discover -s tests -v
 
 ## 文档
 
-- `docs/agents.md`: 各 Agent 职责、边界、输入输出
-- `docs/prompts.md`: Agent 2-6 的 prompt contract
-- `docs/evaluation.md`: 评测标准与评测方法
+- `docs/introduction.md`: 项目介绍、系统架构与当前模块划分
+- `docs/project-progress.md`: 当前仓库进度盘点与下一阶段建议
+- `docs/ai-talent-evaluation-plan.md`: 产品级评测方案草案
 - `docs/agent-evaluation-plan-template.md`: 基于 Agent-Eval 的产品级评测模板
-- `docs/agent-1-implementation.md`: Agent 1 的实现说明
-- `docs/discussion-to-engineering.md`: 从讨论到工程设计的转换说明
+- `docs/eval-case-template-v0.md`: 评测样例模板
 
 ## Skills
 
 - `skills/agent-evaluation-plan/`: 交互式评测方案 skill 源文件，用于一步步提问并生成产品级 AI Agent evaluation plan
+
+### agent-evaluation-plan skill
+
+`agent-evaluation-plan` 是一份面向产品级 AI Agent 评测方案的交互式 skill。它以 `Agent-Eval.md` 作为方法论内容层，保留 `Step 1` 到 `Step 8` 的评测框架；在交互编排层借鉴 `superpower / workshop-facilitation`，引入会话入口、流程控制、进度可见性与中断恢复；在主持策略层借鉴 `office-hours`，引入问题框架先行、阶段门槛、worked example 与产出物导向。目标不是一次性吐出泛化文档，而是像 workshop 一样逐步引导用户完成一份可执行、可评审、可复用的 evaluation plan。
+
+会话入口层：
+- `Guided`
+- `Context dump`
+- `Best guess`
+
+交互执行层：
+- `selection mode`
+- `confirmation mode`
 
 ## 当前状态
 
