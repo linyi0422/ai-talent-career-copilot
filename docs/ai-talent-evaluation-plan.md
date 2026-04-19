@@ -80,6 +80,16 @@ Notes:
 - `T3` only applies to `answers`-driven cases
 - `profile_packet`-driven cases do not evaluate interview turn count
 
+## Provider Contract
+
+DeepSeek is the user-facing mainline provider. `rule` mode remains the deterministic offline baseline used by local tests and exact-match mentor regression.
+
+Provider behavior:
+- DeepSeek failures must be visible as provider, JSON, or schema errors
+- fallback to `rule` packets is allowed only when explicitly enabled
+- workflow results expose provider metadata, stage warnings, stage errors, and fallback status
+- online DeepSeek smoke cases verify mainline availability without replacing offline rule regression
+
 ## T9 Strict Rule-Mode Contract
 
 For the current strict `T9` gate in `rule` mode:
@@ -130,6 +140,7 @@ Current mainline case fields:
 - `profile_packet`
 - `profile_llm_mode`
 - `workflow_llm_mode`
+- `allow_provider_fallback`
 - `min_overall_ratio`
 - `required_packets`
 - `required_markers`
@@ -157,6 +168,8 @@ The current `eval_cases/` directory keeps these mainline assets:
   - multi-turn interview drift, conflict, and distractor cases
 - `full_pipeline_cases.json`
   - end-to-end smoke cases from answers to report-ready workflow output
+- `deepseek_smoke_cases.json`
+  - online DeepSeek mainline smoke cases; require `DEEPSEEK_API_KEY`
 
 ## Trusted Sources
 

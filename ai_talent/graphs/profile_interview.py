@@ -137,8 +137,8 @@ def finalize_profile_node(state: InterviewRuntimeState) -> dict[str, Any]:
     return {"profile_packet": _build_profile_packet(state).model_dump()}
 
 
-def create_profile_interview_graph(llm_mode: str = "deepseek"):
-    llm = create_profile_interview_llm(llm_mode)
+def create_profile_interview_graph(llm_mode: str = "deepseek", *, allow_provider_fallback: bool = False):
+    llm = create_profile_interview_llm(llm_mode, allow_provider_fallback=allow_provider_fallback)
     builder = StateGraph(InterviewRuntimeState)
     builder.add_node("bootstrap_interview", bootstrap_interview)
     builder.add_node("plan_question", lambda state: plan_question_node(state, llm))
@@ -193,8 +193,13 @@ def reply_profile_interview(
     )
 
 
-def run_profile_interview(answers: list[str], llm_mode: str = "rule") -> ProfilePacket | None:
-    graph = create_profile_interview_graph(llm_mode)
+def run_profile_interview(
+    answers: list[str],
+    llm_mode: str = "deepseek",
+    *,
+    allow_provider_fallback: bool = False,
+) -> ProfilePacket | None:
+    graph = create_profile_interview_graph(llm_mode, allow_provider_fallback=allow_provider_fallback)
     thread_id = str(uuid.uuid4())
     turn = start_profile_interview(graph, thread_id)
     for answer in answers:

@@ -55,19 +55,25 @@ pip install -e .
 Run the interactive interview:
 
 ```powershell
-python -m ai_talent interview demo --llm-mode rule --output output/profile_packet.json
+python -m ai_talent interview demo --output output/profile_packet.json
 ```
 
 Run the talent workflow from a saved profile packet:
 
 ```powershell
-python -m ai_talent workflow run --input output/profile_packet.json --output output/workflow.json --llm-mode rule
+python -m ai_talent workflow run --input output/profile_packet.json --output output/workflow.json
 ```
 
 Run eval cases:
 
 ```powershell
 python -m ai_talent eval run --cases eval_cases/workflow_cases.json --output output/eval.json
+```
+
+Run the online DeepSeek smoke gate:
+
+```powershell
+python -m ai_talent eval run --cases eval_cases/deepseek_smoke_cases.json --output output/deepseek-smoke.json
 ```
 
 Render a PDF:
@@ -109,7 +115,9 @@ python -m pytest tests -q
 ## Notes
 
 - `rule` mode is the offline baseline and test default.
-- `deepseek` mode reads credentials from `.env`.
+- `deepseek` mode is the user-facing CLI default and reads credentials from `.env`.
+- Use `.env.example` as the local DeepSeek credential template.
+- Provider fallback is explicit only: pass `--allow-provider-fallback` when you want DeepSeek failures to fall back to deterministic rule packets.
 - `legacy_backup/README.md` archives the pre-graph-first eval assets and docs for reference only.
 - `docs/architecture.md` explains the engineering structure.
 - `docs/visual-regression.md` explains the visual regression harness and baseline flow.

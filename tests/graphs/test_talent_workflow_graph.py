@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import pytest
+
+from ai_talent.graphs import talent_workflow
 from ai_talent.graphs import create_talent_workflow_graph, run_talent_workflow
 
 
@@ -12,6 +15,8 @@ def test_talent_workflow_runs_in_rule_mode(sample_profile_packet: dict) -> None:
     result = run_talent_workflow(sample_profile_packet, llm_mode="rule")
 
     assert result["workflow_status"] == "complete"
+    assert result["provider_metadata"]["llm_mode"] == "rule"
+    assert not result["provider_metadata"]["fallback_used"]
     assert result["intake_packet"]["career_goal"]
     assert result["narrative_packet_v2"]["core_narrative"]
     assert len(result["mentor_matching_packet"]["mentors"]) == 3
@@ -120,3 +125,51 @@ def test_rule_mentor_matching_prefers_content_pack_for_writing_signal_mix() -> N
     mentor_ids = [mentor["mentor_id"] for mentor in result["mentor_matching_packet"]["mentors"]]
 
     assert mentor_ids == ["m_010", "m_008", "m_029"]
+
+
+class _EchoDeepSeekClient:
+    provider_name = "deepseek"
+    model_name = "deepseek-chat-test"
+
+    def chat_json(self, _system_prompt: str, payload: dict, max_tokens: int = 2000) -> dict:
+        return payload["fallback_packet_shape"]
+
+
+class _FailingDeepSeekClient:
+    provider_name = "deepseek"
+    model_name = "deepseek-chat-test"
+
+    def chat_json(self, _system_prompt: str, _payload: dict, max_tokens: int = 2000) -> dict:
+        raise RuntimeError("provider unavailable")
+
+
+def test_deepseek_workflow_records_provider_metadata(sample_profile_packet: dict, monkeypatch) -> None:
+    monkeypatch.setattr(talent_workflow.DeepSeekStructuredClient, "from_env", classmethod(lambda cls: _EchoDeepSeekClient()))
+
+    result = run_talent_workflow(sample_profile_packet, llm_mode="deepseek")
+
+    metadata = result["provider_metadata"]
+    assert result["workflow_status"] == "complete"
+    assert metadata["llm_mode"] == "deepseek"
+    assert metadata["provider"] == "deepseek"
+    assert metadata["model"] == "deepseek-chat-test"
+    assert not metadata["fallback_used"]
+    assert {event["stage_id"] for event in metadata["stage_events"]} == {"intake", "narrative", "workplace", "creator", "mentor"}
+
+
+def test_deepseek_workflow_fails_visible_without_fallback(sample_profile_packet: dict, monkeypatch) -> None:
+    monkeypatch.setattr(talent_workflow.DeepSeekStructuredClient, "from_env", classmethod(lambda cls: _FailingDeepSeekClient()))
+
+    with pytest.raises(RuntimeError, match="deepseek_stage_failed:intake"):
+        run_talent_workflow(sample_profile_packet, llm_mode="deepseek")
+
+
+def test_deepseek_workflow_can_explicitly_fallback(sample_profile_packet: dict, monkeypatch) -> None:
+    monkeypatch.setattr(talent_workflow.DeepSeekStructuredClient, "from_env", classmethod(lambda cls: _FailingDeepSeekClient()))
+
+    result = run_talent_workflow(sample_profile_packet, llm_mode="deepseek", allow_provider_fallback=True)
+
+    metadata = result["provider_metadata"]
+    assert result["workflow_status"] == "complete"
+    assert metadata["fallback_used"]
+    assert "intake:provider_fallback" in metadata["stage_warnings"]

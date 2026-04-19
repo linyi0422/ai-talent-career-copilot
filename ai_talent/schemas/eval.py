@@ -44,6 +44,7 @@ class EvalCase(BaseModel):
     profile_packet: dict[str, Any] | None = None
     profile_llm_mode: Literal["rule", "deepseek"] = "rule"
     workflow_llm_mode: Literal["rule", "deepseek"] = Field(default="rule", alias="product_workflow_mode")
+    allow_provider_fallback: bool = False
     min_overall_ratio: float = 0.75
     required_packets: list[str] = Field(default_factory=list)
     required_markers: list[str] = Field(default_factory=list)

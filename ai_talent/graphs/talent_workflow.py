@@ -118,7 +118,11 @@ class StageDefinition:
     payload_builder: Callable[[IntakePacket], dict[str, Any]]
 
 
-def create_talent_workflow_graph(llm_mode: ProductWorkflowMode = "rule"):
+def create_talent_workflow_graph(
+    llm_mode: ProductWorkflowMode = "deepseek",
+    *,
+    allow_provider_fallback: bool = False,
+):
     client = DeepSeekStructuredClient.from_env() if llm_mode == "deepseek" else None
     mentor_library = load_mentor_library()
     stage_definitions = _build_stage_definitions(mentor_library)
@@ -127,19 +131,18 @@ def create_talent_workflow_graph(llm_mode: ProductWorkflowMode = "rule"):
     graph.add_node("bootstrap_workflow", bootstrap_workflow_node)
     graph.add_node(
         "build_intake",
-        lambda state: {
-            "intake_packet": _run_intake_stage(
+        lambda state: _run_intake_stage(
                 state["profile_packet"],
                 state.get("memory_summary", ""),
                 state.get("memory_facts", []),
                 llm_mode,
                 client,
-            )
-        },
+                allow_provider_fallback,
+            ),
     )
     graph.add_node("dispatch_stage_subgraphs", lambda _: {})
     for definition in stage_definitions:
-        stage_subgraph = _create_stage_subgraph(definition, llm_mode, client)
+        stage_subgraph = _create_stage_subgraph(definition, llm_mode, client, allow_provider_fallback)
         graph.add_node(
             f"{definition.stage_id}_subgraph",
             _create_stage_runner_node(stage_subgraph),
@@ -161,19 +164,25 @@ def create_talent_workflow_graph(llm_mode: ProductWorkflowMode = "rule"):
 def run_talent_workflow(
     profile_packet: dict[str, Any] | ProfilePacket,
     *,
-    llm_mode: ProductWorkflowMode = "rule",
+    llm_mode: ProductWorkflowMode = "deepseek",
+    allow_provider_fallback: bool = False,
     memory_summary: str = "",
     memory_facts: list[str] | None = None,
 ) -> dict[str, Any]:
     packet = ProfilePacket.model_validate(profile_packet)
-    graph = create_talent_workflow_graph(llm_mode)
+    graph = create_talent_workflow_graph(llm_mode, allow_provider_fallback=allow_provider_fallback)
     runtime = RuntimeConfig(
         llm_mode=llm_mode,
+        allow_provider_fallback=allow_provider_fallback,
         memory_summary=memory_summary,
         memory_facts=tuple(memory_facts or []),
     )
     final_state = graph.invoke(
         {
+            "llm_mode": llm_mode,
+            "provider": "deepseek" if llm_mode == "deepseek" else "rule",
+            "model": "deepseek-chat" if llm_mode == "deepseek" else "rule",
+            "allow_provider_fallback": allow_provider_fallback,
             "profile_packet": packet,
             "memory_summary": memory_summary,
             "memory_facts": memory_facts or [],
@@ -184,7 +193,20 @@ def run_talent_workflow(
 
 
 def serialize_workflow_result(state: TalentWorkflowState) -> dict[str, Any]:
-    result = {"workflow_status": state.get("workflow_status")}
+    provider_events = state.get("provider_events", [])
+    result = {
+        "workflow_status": state.get("workflow_status"),
+        "provider_metadata": {
+            "llm_mode": state.get("llm_mode", "rule"),
+            "provider": state.get("provider", "rule"),
+            "model": _provider_model(state),
+            "allow_provider_fallback": state.get("allow_provider_fallback", False),
+            "fallback_used": any(event.get("fallback_used") for event in provider_events),
+            "stage_events": provider_events,
+            "stage_warnings": state.get("workflow_warnings", []),
+            "stage_errors": state.get("workflow_errors", []),
+        },
+    }
     for key in (
         "intake_packet",
         "narrative_packet_v2",
@@ -197,13 +219,26 @@ def serialize_workflow_result(state: TalentWorkflowState) -> dict[str, Any]:
     return result
 
 
-def bootstrap_workflow_node(_: WorkflowRuntimeState) -> dict[str, Any]:
+def bootstrap_workflow_node(state: WorkflowRuntimeState) -> dict[str, Any]:
     return {
+        "llm_mode": state.get("llm_mode", "rule"),
+        "provider": state.get("provider", "rule"),
+        "model": state.get("model", "rule"),
+        "allow_provider_fallback": state.get("allow_provider_fallback", False),
         "workflow_status": "in_progress",
         "completed_stages": [],
         "workflow_warnings": [],
         "workflow_errors": [],
+        "provider_events": [],
     }
+
+
+def _provider_model(state: TalentWorkflowState) -> str:
+    events = state.get("provider_events", [])
+    for event in events:
+        if event.get("model"):
+            return str(event["model"])
+    return str(state.get("model", "rule"))
 
 
 def collect_stage_results_node(state: WorkflowRuntimeState) -> dict[str, Any]:
@@ -268,12 +303,13 @@ def _create_stage_subgraph(
     definition: StageDefinition,
     llm_mode: ProductWorkflowMode,
     client: DeepSeekStructuredClient | None,
+    allow_provider_fallback: bool,
 ):
     graph = StateGraph(StageSubgraphState)
     graph.add_node("prepare_stage_input", lambda state: prepare_stage_input_node(state, definition))
     graph.add_node(
         "generate_stage_candidate",
-        lambda state: generate_stage_candidate_node(state, definition, llm_mode, client),
+        lambda state: generate_stage_candidate_node(state, definition, llm_mode, client, allow_provider_fallback),
     )
     graph.add_node("validate_or_heal_stage", lambda state: validate_or_heal_stage_node(state, definition))
     graph.add_node("finalize_stage_packet", lambda state: finalize_stage_packet_node(state, definition))
@@ -307,14 +343,22 @@ def generate_stage_candidate_node(
     definition: StageDefinition,
     llm_mode: ProductWorkflowMode,
     client: DeepSeekStructuredClient | None,
+    allow_provider_fallback: bool,
 ) -> dict[str, Any]:
     intake_packet = IntakePacket.model_validate(state["intake_packet"])
     fallback_packet = definition.fallback_builder(intake_packet)
     if llm_mode == "rule" or client is None:
         return {
             "stage_candidate": fallback_packet.model_dump(),
-            "fallback_used": True,
-            "stage_warning_messages": [f"{definition.stage_id}:rule_mode_fallback"],
+            "fallback_used": False,
+            "provider_events": [
+                _provider_event(
+                    definition.stage_id,
+                    provider="rule",
+                    model="rule",
+                    fallback_used=False,
+                )
+            ],
         }
 
     result = execute_structured_stage_result(
@@ -322,6 +366,7 @@ def generate_stage_candidate_node(
         payload=state.get("stage_request", {}),
         fallback_packet=fallback_packet,
         client=client,
+        allow_provider_fallback=allow_provider_fallback,
     )
     warnings = []
     if result.fallback_used:
@@ -333,6 +378,15 @@ def generate_stage_candidate_node(
         "fallback_used": result.fallback_used,
         "stage_error": result.error,
         "stage_warning_messages": warnings,
+        "provider_events": [
+            _provider_event(
+                definition.stage_id,
+                provider=client.provider_name,
+                model=client.model_name,
+                fallback_used=result.fallback_used,
+                error=result.error,
+            )
+        ],
     }
 
 
@@ -346,7 +400,27 @@ def finalize_stage_packet_node(state: StageSubgraphState, definition: StageDefin
         definition.output_key: state.get("validated_packet"),
         "completed_stages": [definition.stage_id],
         "workflow_warnings": state.get("stage_warning_messages", []),
+        "provider_events": state.get("provider_events", []),
     }
+
+
+def _provider_event(
+    stage_id: str,
+    *,
+    provider: str,
+    model: str,
+    fallback_used: bool,
+    error: str | None = None,
+) -> dict[str, Any]:
+    event: dict[str, Any] = {
+        "stage_id": stage_id,
+        "provider": provider,
+        "model": model,
+        "fallback_used": fallback_used,
+    }
+    if error:
+        event["error"] = error
+    return event
 
 
 def _run_intake_stage(
@@ -355,11 +429,17 @@ def _run_intake_stage(
     memory_facts: list[str],
     llm_mode: ProductWorkflowMode,
     client: DeepSeekStructuredClient | None,
-) -> IntakePacket:
+    allow_provider_fallback: bool,
+) -> dict[str, Any]:
     fallback = _rule_intake(profile_packet, memory_summary=memory_summary, memory_facts=memory_facts)
     if llm_mode == "rule" or client is None:
-        return fallback
-    return execute_structured_stage(
+        return {
+            "intake_packet": fallback,
+            "provider_events": [
+                _provider_event("intake", provider="rule", model="rule", fallback_used=False)
+            ],
+        }
+    result = execute_structured_stage_result(
         INTAKE_SPEC,
         payload={
             "profile_packet": profile_packet.model_dump(),
@@ -368,7 +448,24 @@ def _run_intake_stage(
         },
         fallback_packet=fallback,
         client=client,
+        allow_provider_fallback=allow_provider_fallback,
     )
+    warnings = ["intake:provider_fallback"] if result.fallback_used else []
+    if result.error:
+        warnings.append(f"intake:{result.error}")
+    return {
+        "intake_packet": result.packet,
+        "workflow_warnings": warnings,
+        "provider_events": [
+            _provider_event(
+                "intake",
+                provider=client.provider_name,
+                model=client.model_name,
+                fallback_used=result.fallback_used,
+                error=result.error,
+            )
+        ],
+    }
 
 
 def _run_narrative_stage(

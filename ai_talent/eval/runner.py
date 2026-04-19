@@ -25,7 +25,15 @@ def run_eval_case(case: EvalCase) -> EvalResult:
     if case.profile_packet is not None:
         profile_packet = ProfilePacket.model_validate(case.profile_packet)
     else:
-        profile_packet = run_profile_interview(case.answers, llm_mode=case.profile_llm_mode)
+        try:
+            profile_packet = run_profile_interview(
+                case.answers,
+                llm_mode=case.profile_llm_mode,
+                allow_provider_fallback=case.allow_provider_fallback,
+            )
+        except (RuntimeError, ValueError) as exc:
+            failures.append(f"profile_interview_error:{exc}")
+            return EvalResult(case_id=case.case_id, passed=False, score=0.0, failures=failures)
         if profile_packet is None:
             failures.append("profile_interview_did_not_finalize")
             return EvalResult(case_id=case.case_id, passed=False, score=0.0, failures=failures)
@@ -39,7 +47,17 @@ def run_eval_case(case: EvalCase) -> EvalResult:
     if case.answers:
         task_results.append(_build_task_result("T3", check_t3(profile_packet, len(case.answers))))
 
-    workflow_result = run_talent_workflow(profile_packet, llm_mode=case.workflow_llm_mode)
+    try:
+        workflow_result = run_talent_workflow(
+            profile_packet,
+            llm_mode=case.workflow_llm_mode,
+            allow_provider_fallback=case.allow_provider_fallback,
+        )
+    except (RuntimeError, ValueError) as exc:
+        failures.append(f"workflow_error:{exc}")
+        passed_tasks = sum(1 for task in task_results if task.passed)
+        score = round(passed_tasks / max(len(task_results), 1), 3) if task_results else 0.0
+        return EvalResult(case_id=case.case_id, passed=False, score=score, task_results=task_results, failures=failures)
     intake = IntakePacket.model_validate(workflow_result.get("intake_packet", {}))
     narrative = NarrativePacketV2.model_validate(workflow_result.get("narrative_packet_v2", {}))
     workplace = WorkplaceStrengthPacket.model_validate(workflow_result.get("workplace_strength_packet", {}))

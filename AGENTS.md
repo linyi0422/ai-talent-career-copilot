@@ -15,6 +15,8 @@ This repo is a graph-first AI talent workflow prototype. Treat the workspace as 
 
 - Unit tests: `python -m pytest tests -q`
 - Full pipeline eval: `python -m ai_talent eval run --cases eval_cases/full_pipeline_cases.json --output output_tmp/full_pipeline_eval.json`
+- DeepSeek smoke eval: `python -m ai_talent eval run --cases eval_cases/deepseek_smoke_cases.json --output output_tmp/deepseek_smoke_eval.json`
+- DeepSeek handoff: `docs/deepseek-session-handoff.md`
 - Visual snapshots: `python -m ai_talent visual render`
 - Accept visual baseline only after human review: `python -m ai_talent visual accept`
 - Workspace check: `python -m ai_talent workspace doctor`
@@ -32,6 +34,7 @@ This repo is a graph-first AI talent workflow prototype. Treat the workspace as 
 ## Change Discipline
 
 - Do not revert unrelated user changes.
-- Keep `rule` mode deterministic; treat `deepseek` as an integration layer unless explicitly changing the core contract.
+- Keep `rule` mode deterministic as the offline baseline; `deepseek` is the user-facing mainline.
+- DeepSeek provider fallback must be explicit via `--allow-provider-fallback` or `allow_provider_fallback`.
 - If reporting or poster rendering changes, rerun `visual render` and inspect PNG output before accepting a baseline.
 - If mentor matching changes, rerun mentor, workflow, product workflow, and full pipeline eval suites.

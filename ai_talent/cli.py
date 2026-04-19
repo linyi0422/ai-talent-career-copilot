@@ -27,7 +27,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     interview = subparsers.add_parser("interview", help="Profile interview workflows.")
     interview_sub = interview.add_subparsers(dest="interview_command", required=True)
     interview_demo = interview_sub.add_parser("demo", help="Run the interactive profile interview.")
-    interview_demo.add_argument("--llm-mode", default="rule", choices=["rule", "deepseek"])
+    interview_demo.add_argument("--llm-mode", default="deepseek", choices=["rule", "deepseek"])
+    interview_demo.add_argument("--allow-provider-fallback", action="store_true")
     interview_demo.add_argument("--output", type=Path)
 
     workflow = subparsers.add_parser("workflow", help="Talent workflow graph.")
@@ -35,7 +36,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     workflow_run = workflow_sub.add_parser("run", help="Run workflow from a profile packet JSON file.")
     workflow_run.add_argument("--input", type=Path, required=True)
     workflow_run.add_argument("--output", type=Path)
-    workflow_run.add_argument("--llm-mode", default="rule", choices=["rule", "deepseek"])
+    workflow_run.add_argument("--llm-mode", default="deepseek", choices=["rule", "deepseek"])
+    workflow_run.add_argument("--allow-provider-fallback", action="store_true")
     workflow_run.add_argument("--memory-summary", default="")
     workflow_run.add_argument("--memory-fact", action="append", default=[])
     workflow_run.add_argument("--poster-output", type=Path)
@@ -85,12 +87,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "interview":
-        return handle_interview_demo(args.llm_mode, args.output)
+        return handle_interview_demo(args.llm_mode, args.output, args.allow_provider_fallback)
     if args.command == "workflow":
         return handle_workflow_run(
             args.input,
             args.output,
             args.llm_mode,
+            args.allow_provider_fallback,
             args.memory_summary,
             args.memory_fact,
             args.poster_output,
@@ -122,8 +125,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     return 1
 
 
-def handle_interview_demo(llm_mode: str, output_path: Path | None) -> int:
-    graph = create_profile_interview_graph(llm_mode)
+def handle_interview_demo(llm_mode: str, output_path: Path | None, allow_provider_fallback: bool) -> int:
+    try:
+        graph = create_profile_interview_graph(llm_mode, allow_provider_fallback=allow_provider_fallback)
+    except (RuntimeError, ValueError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
     thread_id = str(uuid.uuid4())
     turn = start_profile_interview(graph, thread_id)
 
@@ -133,7 +140,11 @@ def handle_interview_demo(llm_mode: str, output_path: Path | None) -> int:
         user_input = input("You: ").strip()
         if not user_input:
             continue
-        turn = reply_profile_interview(graph, thread_id, user_input)
+        try:
+            turn = reply_profile_interview(graph, thread_id, user_input)
+        except (RuntimeError, ValueError) as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
         if turn.profile_packet:
             break
 
@@ -155,18 +166,24 @@ def handle_workflow_run(
     input_path: Path,
     output_path: Path | None,
     llm_mode: str,
+    allow_provider_fallback: bool,
     memory_summary: str,
     memory_facts: list[str],
     poster_output: Path | None,
     pdf_output: Path | None,
 ) -> int:
     profile_payload = _load_json(input_path)
-    workflow_result = run_talent_workflow(
-        profile_payload,
-        llm_mode=llm_mode,
-        memory_summary=memory_summary,
-        memory_facts=memory_facts,
-    )
+    try:
+        workflow_result = run_talent_workflow(
+            profile_payload,
+            llm_mode=llm_mode,
+            allow_provider_fallback=allow_provider_fallback,
+            memory_summary=memory_summary,
+            memory_facts=memory_facts,
+        )
+    except (RuntimeError, ValueError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
     report = assemble_talent_report(workflow_result)
     payload = {
         "profile_packet": ProfilePacket.model_validate(profile_payload).model_dump(),

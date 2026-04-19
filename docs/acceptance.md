@@ -84,6 +84,16 @@ For `T9`, the current mainline rule-mode acceptance is strict:
 - `T12`: `shareable_summary` works as a short, screenshotable quote
 - `T13`: poster and PDF artifacts render with the expected shareable sections
 
+## Provider Mainline
+
+DeepSeek is the user-facing mainline provider. `rule` mode remains the deterministic offline baseline and test fixture path.
+
+DeepSeek acceptance is fail-visible:
+- provider, JSON, or schema failures must be reported as errors
+- fallback to `rule` packets is allowed only when explicitly enabled
+- workflow results must expose provider metadata, stage warnings, stage errors, and whether fallback was used
+- online DeepSeek smoke cases live in `eval_cases/deepseek_smoke_cases.json`
+
 ## What Counts As Accepted
 
 The current prototype is accepted when all of the following are true:

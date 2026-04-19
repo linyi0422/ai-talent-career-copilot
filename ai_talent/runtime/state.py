@@ -54,6 +54,10 @@ class InterviewRuntimeState(TypedDict, total=False):
 class WorkflowRuntimeState(TypedDict, total=False):
     thread_id: str
     run_id: str
+    llm_mode: str
+    provider: str
+    model: str
+    allow_provider_fallback: bool
     workflow_status: str
     profile_packet: ProfilePacket
     memory_summary: str
@@ -66,6 +70,7 @@ class WorkflowRuntimeState(TypedDict, total=False):
     completed_stages: Annotated[list[str], operator.add]
     workflow_warnings: Annotated[list[str], operator.add]
     workflow_errors: Annotated[list[str], operator.add]
+    provider_events: Annotated[list[dict[str, Any]], operator.add]
 
 
 class StageSubgraphState(TypedDict, total=False):
@@ -76,6 +81,7 @@ class StageSubgraphState(TypedDict, total=False):
     validated_packet: Any
     fallback_used: bool
     stage_error: str | None
+    provider_events: Annotated[list[dict[str, Any]], operator.add]
     narrative_packet_v2: NarrativePacketV2
     workplace_strength_packet: WorkplaceStrengthPacket
     creator_strength_packet_v2: CreatorStrengthPacketV2

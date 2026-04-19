@@ -138,6 +138,14 @@ class DeepSeekStructuredClient:
         self._model = model
         self._temperature = temperature
 
+    @property
+    def provider_name(self) -> str:
+        return "deepseek"
+
+    @property
+    def model_name(self) -> str:
+        return self._model
+
     def chat_json(self, system_prompt: str, payload: dict[str, Any], max_tokens: int = 2000) -> dict[str, Any]:
         response = self._client.chat.completions.create(
             model=self._model,
@@ -169,10 +177,11 @@ class DeepSeekStructuredClient:
 
 
 class DeepSeekProfileInterviewLLM:
-    def __init__(self, client: DeepSeekStructuredClient | None = None) -> None:
+    def __init__(self, client: DeepSeekStructuredClient | None = None, *, allow_provider_fallback: bool = False) -> None:
         self._client = client or DeepSeekStructuredClient.from_env()
         self._question_bank = load_facilitation_prompts()
         self._fallback = RuleProfileInterviewLLM()
+        self._allow_provider_fallback = allow_provider_fallback
 
     def prepare_question(self, state: Mapping[str, Any]) -> dict[str, Any]:
         payload = {
@@ -189,8 +198,11 @@ class DeepSeekProfileInterviewLLM:
             data = self._client.chat_json(system_prompt, payload)
             if data.get("question_type") and data.get("next_question"):
                 return data
-        except Exception:
-            pass
+        except Exception as exc:
+            if not self._allow_provider_fallback:
+                raise RuntimeError(f"deepseek_profile_question_failed:{exc}") from exc
+        if not self._allow_provider_fallback:
+            raise RuntimeError("deepseek_profile_question_failed:invalid_question_payload")
         return self._fallback.prepare_question(state)
 
     def extract(self, text: str, state: Mapping[str, Any]) -> LLMExtractionResult:
@@ -201,22 +213,36 @@ class DeepSeekProfileInterviewLLM:
         payload = {
             "text": text,
             "current_highlights": state.get("highlight_moments", []),
+            "required_output_json_schema": LLMExtractionResult.model_json_schema(),
+            "valid_highlight_candidate_shape": {
+                "title": "short concrete moment title",
+                "summary": "one grounded sentence from the user reply",
+                "category": "achievement | transition | setback_rebound | leadership_expression | identity_anchor",
+                "evidence": ["verbatim or near-verbatim user evidence"],
+                "confidence": 0.6,
+            },
         }
         system_prompt = (
             "Extract highlight candidates, energy observations, contradiction flags, and stop intent from the user reply. "
-            "Return JSON only."
+            "Return JSON only. highlight_candidates must be an array of objects, never strings."
         )
         try:
             data = self._client.chat_json(system_prompt, payload)
-            return LLMExtractionResult.model_validate(data)
-        except Exception:
+            return LLMExtractionResult.model_validate(_normalize_profile_extraction_payload(data, normalized))
+        except Exception as exc:
+            if not self._allow_provider_fallback:
+                raise RuntimeError(f"deepseek_profile_extract_failed:{exc}") from exc
             return self._fallback.extract(text, state)
 
 
-def create_profile_interview_llm(mode: str) -> RuleProfileInterviewLLM | DeepSeekProfileInterviewLLM:
+def create_profile_interview_llm(
+    mode: str,
+    *,
+    allow_provider_fallback: bool = False,
+) -> RuleProfileInterviewLLM | DeepSeekProfileInterviewLLM:
     if mode == "rule":
         return RuleProfileInterviewLLM()
-    return DeepSeekProfileInterviewLLM()
+    return DeepSeekProfileInterviewLLM(allow_provider_fallback=allow_provider_fallback)
 
 
 @dataclass(frozen=True)
@@ -242,12 +268,14 @@ def execute_structured_stage(
     payload: dict[str, Any],
     fallback_packet: BaseModel,
     client: DeepSeekStructuredClient,
+    allow_provider_fallback: bool = True,
 ) -> BaseModel:
     return execute_structured_stage_result(
         spec,
         payload=payload,
         fallback_packet=fallback_packet,
         client=client,
+        allow_provider_fallback=allow_provider_fallback,
     ).packet
 
 
@@ -257,6 +285,7 @@ def execute_structured_stage_result(
     payload: dict[str, Any],
     fallback_packet: BaseModel,
     client: DeepSeekStructuredClient,
+    allow_provider_fallback: bool = True,
 ) -> StructuredStageExecution:
     request_payload = {
         "instruction": "Return valid JSON only.",
@@ -271,8 +300,43 @@ def execute_structured_stage_result(
         normalized = spec.sanitizer(packet, fallback_packet) if spec.sanitizer else packet
         return StructuredStageExecution(packet=normalized)
     except Exception as exc:
+        if not allow_provider_fallback:
+            raise RuntimeError(f"deepseek_stage_failed:{spec.stage_id}:{exc}") from exc
         return StructuredStageExecution(packet=fallback_packet, fallback_used=True, error=str(exc))
 
 
 def sanitize_passthrough(packet: Any, _: Any) -> Any:
     return packet
+
+
+def _normalize_profile_extraction_payload(data: dict[str, Any], source_text: str) -> dict[str, Any]:
+    normalized = dict(data)
+    candidates = normalized.get("highlight_candidates", [])
+    if isinstance(candidates, str):
+        candidates = [candidates]
+    if isinstance(candidates, list):
+        normalized["highlight_candidates"] = [
+            _normalize_highlight_candidate(candidate, source_text)
+            for candidate in candidates
+            if candidate
+        ]
+    return normalized
+
+
+def _normalize_highlight_candidate(candidate: Any, source_text: str) -> dict[str, Any]:
+    if isinstance(candidate, dict):
+        candidate = dict(candidate)
+        candidate.setdefault("title", str(candidate.get("summary") or source_text)[:48])
+        candidate.setdefault("summary", str(candidate.get("title") or source_text)[:240])
+        candidate.setdefault("category", "achievement")
+        candidate.setdefault("evidence", [source_text[:240]])
+        candidate.setdefault("confidence", 0.6)
+        return candidate
+    text = normalize_text(str(candidate)) or source_text[:48]
+    return {
+        "title": text[:48],
+        "summary": source_text[:240] or text,
+        "category": "achievement",
+        "evidence": [source_text[:240] or text],
+        "confidence": 0.6,
+    }
