@@ -1,0 +1,14 @@
+﻿usage: ai-talent [-h] {interview,workflow,eval,report,health} ...
+
+AI-Talent LangGraph workflows.
+
+positional arguments:
+  {interview,workflow,eval,report,health}
+    interview           Profile interview workflows.
+    workflow            Talent workflow graph.
+    eval                Evaluation runners.
+    report              Reporting utilities.
+    health              Deterministic health checks.
+
+options:
+  -h, --help            show this help message and exit

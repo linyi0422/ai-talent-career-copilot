@@ -1,0 +1,84 @@
+[
+  {
+    "case_id": "mentor-match-expression-strategy",
+    "description": "A product lead with media background seeking shift to content/consulting.",
+    "profile_packet": {
+      "basic_info": {
+        "name": "Alex",
+        "current_role_or_stage": "Product Head at AI Startup",
+        "location": "Singapore",
+        "career_history_summary": ["Independent AI project lead", "Campus media founder"],
+        "goals": ["Shift to writing and consulting"],
+        "interests": ["Meaningful connection", "Complexity reduction"]
+      },
+      "current_focus": {
+        "core_question": "How to leverage my product background into a creator career?",
+        "current_stage": "Career transition",
+        "constraints": []
+      },
+      "highlight_moments": [
+        {
+          "id": "h1",
+          "title": "Scaling AI Product",
+          "summary": "Coordinated engineering and business to launch a zero-to-one AI tool.",
+          "category": "achievement",
+          "evidence": ["launched AI project from scratch"]
+        }
+      ],
+      "user_language_notes": {
+        "self_descriptions": ["I love explaining complex ideas"],
+        "repeated_phrases": ["efficiency is key"],
+        "sensitive_topics": []
+      },
+      "collection_status": "complete",
+      "completeness_score": 0.9,
+      "confidence_score": 0.85,
+      "memory_conflicts": [],
+      "profile_evidence": {},
+      "missing_fields": []
+    },
+    "expected_mentors": ["m_003", "m_005", "m_026"],
+    "anti_match_mentors": ["m_022", "m_004"]
+  },
+  {
+    "case_id": "mentor-match-hardcore-manufacturing",
+    "description": "An aggressive sales lead in traditional industry with strong desire for control.",
+    "profile_packet": {
+      "basic_info": {
+        "name": "Beth",
+        "current_role_or_stage": "Regional Sales Director",
+        "location": "Guangzhou",
+        "career_history_summary": ["10 years in appliance sales", "Strict channel management"],
+        "goals": ["Maximize market share", "Absolute control of distribution"],
+        "interests": ["Efficiency", "Winning"]
+      },
+      "current_focus": {
+        "core_question": "How to dominate the local market despite rising costs?",
+        "current_stage": "Aggressive expansion",
+        "constraints": ["No tolerance for disloyalty"]
+      },
+      "highlight_moments": [
+        {
+          "id": "h1",
+          "title": "Channel Cleanup",
+          "summary": "Removed underperforming distributors and replaced with loyalists.",
+          "category": "achievement",
+          "evidence": ["removed underperforming distributors"]
+        }
+      ],
+      "user_language_notes": {
+        "self_descriptions": ["I don't tolerate failure"],
+        "repeated_phrases": ["control is everything"],
+        "sensitive_topics": []
+      },
+      "collection_status": "complete",
+      "completeness_score": 0.9,
+      "confidence_score": 0.88,
+      "memory_conflicts": [],
+      "profile_evidence": {},
+      "missing_fields": []
+    },
+    "expected_mentors": ["m_022", "m_019"],
+    "anti_match_mentors": ["m_027", "m_028", "m_030"]
+  }
+]

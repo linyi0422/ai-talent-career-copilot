@@ -1,49 +1,64 @@
 [
   {
-    "case_id": "product-transition-expression-path",
-    "description": "产品负责人探索写作和职业咨询方向",
+    "case_id": "full-pipeline-writing-operator",
+    "description": "End-to-end answers-driven smoke case for a user blending product execution and writing energy.",
     "answers": [
-      "我最近最想弄明白的是，自己接下来应该继续做产品，还是更认真地转向写作和职业咨询。",
-      "我现在在新加坡一家AI公司做产品负责人。",
-      "如果要挑几段经历，大概是大学做校园媒体、第一份工作进互联网做产品、后来独立负责一个AI项目、再后来有一段时间burnout开始怀疑方向、最近重新开始写作和分享。",
-      "最能证明我能力的一次，是我第一次独立把一个跨团队的AI项目从0推进到上线，当时要协调工程、设计和业务，最后真的落地了。",
-      "真正让我意识到方向会变，是项目做完以后，我发现自己最有能量的部分不是排需求，而是把复杂东西讲清楚、帮助别人理解。",
-      "如果要说不太顺利的一段，是后来有一阵子我明显 burnout，那段时间逼着我重新看自己到底想过什么样的工作生活。",
-      "开始被别人看见表达能力，是我把这些思考写成文章和分享之后，陆续有人来找我聊职业转型和表达这件事。",
-      "还有一个我不想漏掉的节点，是大学做校园媒体的时候，我第一次意识到自己很喜欢用内容和采访去理解别人。"
+      "I want a career path that combines product execution with visible writing and teaching.",
+      "I led a launch that forced engineering, design, and GTM to move as one team.",
+      "I rebuilt onboarding after customer interviews and turned the findings into a narrative the team could use.",
+      "I wrote internal guides and workshop notes that other teams kept reusing.",
+      "People trust me when they need a messy idea turned into a clear story."
     ],
     "profile_llm_mode": "rule",
-    "product_workflow_mode": "rule"
+    "workflow_llm_mode": "rule",
+    "min_overall_ratio": 0.75,
+    "required_packets": [
+      "intake_packet",
+      "narrative_packet_v2",
+      "workplace_strength_packet",
+      "creator_strength_packet_v2",
+      "mentor_matching_packet"
+    ],
+    "required_markers": [],
+    "expected_mentors": [
+      "m_010",
+      "m_008",
+      "m_029"
+    ],
+    "anti_match_mentors": [
+      "m_022",
+      "m_019"
+    ]
   },
   {
-    "case_id": "operator-stability-product-case",
-    "description": "运营管理者思考长期发展路径",
+    "case_id": "full-pipeline-brand-builder",
+    "description": "End-to-end answers-driven smoke case for a user growing from campaign execution into long-term brand building.",
     "answers": [
-      "我这次最想弄明白的是，自己是继续在运营管理这条路上往上走，还是做一点更轻的调整。",
-      "我现在在上海一家消费公司做运营负责人，已经做了七年。",
-      "如果选几段经历，大概是刚毕业做线下运营、后来带团队搭体系、疫情期间扛过一次组织调整、再后来把区域业务做到公司前几名、最近开始重新想长期生活节奏。",
-      "最能证明我能力的一次，是我带着一个很分散的团队把区域业务从混乱状态拉回正轨。",
-      "一个方向变化的节点，是我越来越发现自己擅长稳定系统、带团队和控节奏，不太想做太高频的公开表达。",
-      "一段不太顺利的经历，是疫情期间组织变化很大，我一边保业务一边保团队状态，那次以后我更重视长期节奏。",
-      "如果只留几个节点，我会留下刚毕业一线做运营、第一次带团队、疫情期间稳住业务、把区域做到前列、以及最近重新判断长期生活方式。"
+      "I want to grow from campaign execution into long-term brand building in beauty and fashion.",
+      "I led a beauty launch that aligned content, merchandising, and community teams.",
+      "I built a customer feedback loop that helped us refine the product story after launch.",
+      "I am often the person who turns aesthetic intuition into a brief that product and marketing can both use.",
+      "The work gives me energy when I am building a coherent brand world instead of just shipping one campaign."
     ],
     "profile_llm_mode": "rule",
-    "product_workflow_mode": "rule"
-  },
-  {
-    "case_id": "designer-to-indie-creator",
-    "description": "设计师考虑独立创作和自媒体方向",
-    "answers": [
-      "我最近在想，是继续在大厂做设计，还是慢慢转成独立创作者。",
-      "我现在在北京一家互联网大厂做高级UI设计师，工作四年多了。",
-      "如果要挑几段经历，大概是大学学视觉传达时做过独立杂志、毕业进了大厂做设计、后来负责过一个品牌升级项目、去年开始在小红书分享设计思考、最近业余时间在做一个个人IP的视觉品牌。",
-      "最能证明我能力的一次，是我主导了一个产品的品牌升级，从用户研究到最终视觉方案全程负责，上线后用户好评明显提升。",
-      "让我意识到方向可能要变的，是我发现在公司做的设计越来越流水线，而我在小红书分享自己的设计理念时反而更有成就感。",
-      "不太顺利的一段，是有半年时间我觉得工作完全没有创造性，每天就是改按钮改配色，那段时间特别想辞职。",
-      "被别人看见的一个节点，是我在小红书分享设计背后的思考过程，没想到很多人说看了以后对设计有了新的理解。",
-      "还有一个节点是大学做独立杂志的时候，我第一次体验到从0创造一个完整作品的满足感。"
+    "workflow_llm_mode": "rule",
+    "min_overall_ratio": 0.75,
+    "required_packets": [
+      "intake_packet",
+      "narrative_packet_v2",
+      "workplace_strength_packet",
+      "creator_strength_packet_v2",
+      "mentor_matching_packet"
     ],
-    "profile_llm_mode": "rule",
-    "product_workflow_mode": "rule"
+    "required_markers": [],
+    "expected_mentors": [
+      "m_001",
+      "m_025",
+      "m_030"
+    ],
+    "anti_match_mentors": [
+      "m_022",
+      "m_026"
+    ]
   }
 ]

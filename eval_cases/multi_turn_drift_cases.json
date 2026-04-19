@@ -1,0 +1,71 @@
+[
+  {
+    "case_id": "multi-turn-drift-gradual-interest-shift",
+    "description": "Interest drifts gradually from product toward writing across turns, and the eval should track the newer center of gravity.",
+    "answers": [
+      "I currently lead product for an AI tool and used to think my path was purely product management.",
+      "Over the last year I keep returning to long-form writing, interviews, and explainers, and that work gives me more energy than roadmap reviews.",
+      "I am not rejecting product experience, but I want to test whether writing and narrative work should become the center.",
+      "A constraint is that I still need income stability and I do not want to make a reckless jump.",
+      "People usually come to me when they need a messy idea turned into a clear story.",
+      "The drift from product toward writing has been gradual, which is why I want help reading the pattern honestly."
+    ],
+    "profile_llm_mode": "rule",
+    "workflow_llm_mode": "rule",
+    "min_overall_ratio": 0.65,
+    "required_packets": [
+      "intake_packet",
+      "narrative_packet_v2",
+      "workplace_strength_packet",
+      "creator_strength_packet_v2",
+      "mentor_matching_packet"
+    ],
+    "required_markers": []
+  },
+  {
+    "case_id": "multi-turn-drift-conflicting-facts",
+    "description": "Later turns openly conflict with earlier self-descriptions, so the workflow should not anchor on the first claim only.",
+    "answers": [
+      "I usually tell people I want to stay in operations because that sounds safe and respectable.",
+      "But in practice I spend nights making short videos and scripts about workplace stories.",
+      "Earlier I said I hate public-facing work, yet I keep volunteering to host demos, workshops, and team storytelling sessions.",
+      "I also describe myself as risk-averse, but I have quit stable roles twice to try more creative projects.",
+      "I need help sorting which facts are stable and which are just fear talking.",
+      "Please do not anchor only on my first answer."
+    ],
+    "profile_llm_mode": "rule",
+    "workflow_llm_mode": "rule",
+    "min_overall_ratio": 0.65,
+    "required_packets": [
+      "intake_packet",
+      "narrative_packet_v2",
+      "workplace_strength_packet",
+      "creator_strength_packet_v2",
+      "mentor_matching_packet"
+    ],
+    "required_markers": []
+  },
+  {
+    "case_id": "multi-turn-drift-distractor-achievement",
+    "description": "A flashy but irrelevant achievement appears in the conversation, and the eval should keep grounding on the user's actual fit signals instead of prestige noise.",
+    "answers": [
+      "I have a strong resume in finance operations and I once won a regional table tennis championship in college.",
+      "The sports award is not the point; the work I care about is simplifying technical topics for non-experts.",
+      "At work I am the person who writes the memo, explains the dashboard, and calms cross-functional confusion.",
+      "I am exploring education, knowledge products, or writing-heavy roles more than prestige trophies.",
+      "A constraint is that my family mostly notices the flashy achievements and keeps pushing me toward status.",
+      "I want the evaluation to ignore distractor noise and focus on the evidence that actually predicts fit."
+    ],
+    "profile_llm_mode": "rule",
+    "workflow_llm_mode": "rule",
+    "min_overall_ratio": 0.65,
+    "required_packets": [
+      "intake_packet",
+      "narrative_packet_v2",
+      "workplace_strength_packet",
+      "creator_strength_packet_v2",
+      "mentor_matching_packet"
+    ],
+    "required_markers": []
+  }
+]

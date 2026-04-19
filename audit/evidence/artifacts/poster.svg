@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+  <defs>
+    <linearGradient id="hero" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#F8F3E8" />
+      <stop offset="100%" stop-color="#EFE6D6" />
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.08" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <style>
+    .eyebrow { font: 600 26px Georgia, 'Times New Roman', serif; letter-spacing: 0.22em; fill: #E67E22; }
+    .headline { font: 700 86px Georgia, 'Times New Roman', serif; fill: #1C1712; }
+    .summary { font: 400 34px Georgia, 'Times New Roman', serif; fill: #3E362D; }
+    .quote { font: italic 400 38px Georgia, 'Times New Roman', serif; fill: #E67E22; }
+    .section { font: 600 24px 'Trebuchet MS', Verdana, sans-serif; letter-spacing: 0.18em; fill: #E67E22; }
+    .tag-title { font: 700 34px 'Trebuchet MS', Verdana, sans-serif; fill: #1C1712; }
+    .tag-copy { font: 400 22px 'Trebuchet MS', Verdana, sans-serif; fill: #4E463E; }
+    .mentor-name { font: 700 28px Georgia, 'Times New Roman', serif; fill: #1C1712; }
+    .mentor-copy { font: 400 22px 'Trebuchet MS', Verdana, sans-serif; fill: #4E463E; }
+    .footer { font: 600 20px 'Trebuchet MS', Verdana, sans-serif; fill: #6E655A; letter-spacing: 0.08em; }
+  </style>
+  <rect width="100%" height="100%" fill="url(#hero)" />
+  <rect width="100%" height="100%" filter="url(#grain)" opacity="0.55" />
+  <rect x="72" y="72" width="1056" height="1456" rx="42" ry="42" fill="#FBF7F0" stroke="#E67E22" stroke-width="3" />
+  <rect x="72" y="72" width="1056" height="364" rx="42" ry="42" fill="#E67E22" opacity="0.08" />
+  <text x="96" y="148" class="eyebrow">AI TALENT</text>
+  <text x="96" y="256" class="headline">Find a clearer product a</text>
+  <text x="96" y="318" class="summary">This report reframed my career direction through mentors like 艾米丽·魏斯 (Emil</text>
+  <text x="96" y="392" class="quote">"Current momentum points toward Find a clearer product and content direction., anchored by Led product launch, Rebuilt onboarding."</text>
+  <text x="96" y="496" class="section">MENTOR ROSTER</text>
+  <text x="96" y="544" class="summary">艾米丽·魏斯 (Emily Weiss) / 蕾哈娜 (Rihanna) / 雅诗·兰黛 (Estée Lauder)</text>
+  <text x="96" y="704" class="section">TALENT DIMENSIONS</text>
+  
+  <text x="96" y="760" class="tag-title">Led product launch</text>
+  <rect x="96" y="778" rx="12" ry="12" width="640" height="18" fill="#E7E0D6" />
+  <rect x="96" y="778" rx="12" ry="12" width="527" height="18" fill="#E67E22" />
+  <text x="96" y="824" class="tag-copy">The interview repeatedly grounded this in "Cross-functional launch".</text>
+
+  <text x="96" y="875" class="tag-title">Rebuilt onboarding</text>
+  <rect x="96" y="893" rx="12" ry="12" width="640" height="18" fill="#E7E0D6" />
+  <rect x="96" y="893" rx="12" ry="12" width="527" height="18" fill="#E67E22" />
+  <text x="96" y="939" class="tag-copy">The interview repeatedly grounded this in "Onboarding rebuild".</text>
+
+  <text x="96" y="990" class="tag-title">Led product launch</text>
+  <rect x="96" y="1008" rx="12" ry="12" width="640" height="18" fill="#E7E0D6" />
+  <rect x="96" y="1008" rx="12" ry="12" width="545" height="18" fill="#E67E22" />
+  <text x="96" y="1054" class="tag-copy">The interview repeatedly grounded this in "Cross-functional launch".</text>
+
+  <text x="96" y="1105" class="tag-title">Wrote internal guides</text>
+  <rect x="96" y="1123" rx="12" ry="12" width="640" height="18" fill="#E7E0D6" />
+  <rect x="96" y="1123" rx="12" ry="12" width="483" height="18" fill="#E67E22" />
+  <text x="96" y="1169" class="tag-copy">Signal grounded in intake evidence: Wrote internal guides.</text>
+
+  <text x="96" y="1218" class="section">NEXT MOVES</text>
+  
+  <text x="96" y="1275" class="mentor-name">艾米丽·魏斯 (Emily Weiss)</text>
+  <text x="96" y="1311" class="mentor-copy">Write a one-paragraph memo on how Find a clearer product and content direction. becomes concrete in the n</text>
+
+  <text x="96" y="1363" class="mentor-name">蕾哈娜 (Rihanna)</text>
+  <text x="96" y="1399" class="mentor-copy">Write a one-paragraph memo on how Find a clearer product and content direction. becomes concrete in the n</text>
+
+  <text x="96" y="1480" class="footer">You are translating experience from I led a cross-functional launch and aligned engineering,</text>
+</svg>

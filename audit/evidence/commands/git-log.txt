@@ -1,0 +1,3 @@
+﻿ce46091 (HEAD -> main, origin/main) fix: replace publish gitlink with tracked files
+5e3c151 feat: add product workflow reporting and eval cases
+72a0dee feat: add AI Talent evaluation framework and agent evaluation skill

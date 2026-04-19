@@ -1,0 +1,378 @@
+{
+  "profile_packet": {
+    "collection_status": "complete",
+    "completeness_score": 1.0,
+    "highlight_moments": [
+      {
+        "id": "h1",
+        "title": "Led product launch",
+        "summary": "I led a cross-functional launch and aligned engineering, design, and GTM.",
+        "category": "achievement",
+        "evidence": [
+          "Cross-functional launch"
+        ],
+        "confidence": 1.0,
+        "meaning_note": null
+      },
+      {
+        "id": "h2",
+        "title": "Rebuilt onboarding",
+        "summary": "I rebuilt onboarding after customer interviews and improved activation.",
+        "category": "achievement",
+        "evidence": [
+          "Onboarding rebuild"
+        ],
+        "confidence": 1.0,
+        "meaning_note": null
+      },
+      {
+        "id": "h3",
+        "title": "Wrote internal guides",
+        "summary": "I wrote internal guides that other teams reused.",
+        "category": "leadership_expression",
+        "evidence": [
+          "Internal guides"
+        ],
+        "confidence": 1.0,
+        "meaning_note": null
+      },
+      {
+        "id": "h4",
+        "title": "Coached teammates",
+        "summary": "I coached teammates through ambiguous projects and kept momentum high.",
+        "category": "leadership_expression",
+        "evidence": [
+          "Coaching"
+        ],
+        "confidence": 1.0,
+        "meaning_note": null
+      },
+      {
+        "id": "h5",
+        "title": "Energized by writing",
+        "summary": "I enjoy turning messy experience into writing people can act on.",
+        "category": "identity_anchor",
+        "evidence": [
+          "Writing signal"
+        ],
+        "confidence": 1.0,
+        "meaning_note": null
+      }
+    ],
+    "energy_observation": "EXPRESSIVE",
+    "contradiction_flags": [],
+    "basic_info": {
+      "name": "Taylor",
+      "current_role_or_stage": "Product Manager",
+      "location": "Singapore",
+      "career_history_summary": [
+        "Moved from operations into product."
+      ],
+      "goals": [
+        "Find a clearer product and content direction."
+      ],
+      "interests": [
+        "career design",
+        "writing"
+      ]
+    },
+    "current_focus": {
+      "core_question": "How should I combine product work with visible writing?",
+      "current_stage": "transition",
+      "constraints": [
+        "limited time"
+      ]
+    },
+    "missing_fields": []
+  },
+  "workflow_result": {
+    "workflow_status": "complete",
+    "intake_packet": {
+      "packet_type": "intake",
+      "version": "v1",
+      "status": "complete",
+      "completeness_score": 1.0,
+      "confidence_score": 0.55,
+      "current_background": [
+        "I led a cross-functional launch and aligned engineering, design, and GTM.",
+        "I rebuilt onboarding after customer interviews and improved activation.",
+        "I wrote internal guides that other teams reused.",
+        "I coached teammates through ambiguous projects and kept momentum high.",
+        "I enjoy turning messy experience into writing people can act on."
+      ],
+      "career_goal": [
+        "Find a clearer product and content direction."
+      ],
+      "dissatisfaction": [],
+      "constraints": [
+        "limited time"
+      ],
+      "strength_signals": [
+        "Led product launch",
+        "Rebuilt onboarding",
+        "Wrote internal guides",
+        "Coached teammates",
+        "Energized by writing"
+      ],
+      "unresolved_questions": [],
+      "evidence_index": {
+        "Led product launch": [
+          "Cross-functional launch"
+        ],
+        "Rebuilt onboarding": [
+          "Onboarding rebuild"
+        ],
+        "Wrote internal guides": [
+          "Internal guides"
+        ],
+        "Coached teammates": [
+          "Coaching"
+        ],
+        "Energized by writing": [
+          "Writing signal"
+        ]
+      }
+    },
+    "narrative_packet_v2": {
+      "packet_type": "narrative_v2",
+      "version": "v1",
+      "status": "complete",
+      "completeness_score": 0.65,
+      "confidence_score": 0.55,
+      "core_narrative": "You are translating experience from I led a cross-functional launch and aligned engineering, design, and GTM. into a more intentional next move around Find a clearer product and content direction..",
+      "narrative_summary": "Current momentum points toward Find a clearer product and content direction., anchored by Led product launch, Rebuilt onboarding.",
+      "narrative_themes": [
+        "Led product launch",
+        "Rebuilt onboarding",
+        "Wrote internal guides"
+      ],
+      "supporting_evidence": [
+        "Cross-functional launch",
+        "Onboarding rebuild",
+        "Internal guides"
+      ]
+    },
+    "workplace_strength_packet": {
+      "packet_type": "workplace_strength",
+      "version": "v1",
+      "status": "complete",
+      "completeness_score": 0.6,
+      "confidence_score": 0.5,
+      "core_strengths": [
+        {
+          "strength": "Led product launch",
+          "rationale": "The interview repeatedly grounded this in \"Cross-functional launch\".",
+          "supporting_evidence": [
+            "Cross-functional launch"
+          ]
+        }
+      ],
+      "secondary_strengths": [
+        {
+          "strength": "Rebuilt onboarding",
+          "rationale": "The interview repeatedly grounded this in \"Onboarding rebuild\".",
+          "supporting_evidence": [
+            "Onboarding rebuild"
+          ]
+        }
+      ],
+      "open_questions": [],
+      "evidence_index": {
+        "Led product launch": [
+          "Cross-functional launch"
+        ],
+        "Rebuilt onboarding": [
+          "Onboarding rebuild"
+        ],
+        "Wrote internal guides": [
+          "Internal guides"
+        ],
+        "Coached teammates": [
+          "Coaching"
+        ],
+        "Energized by writing": [
+          "Writing signal"
+        ]
+      }
+    },
+    "creator_strength_packet_v2": {
+      "packet_type": "creator_strength_v2",
+      "version": "v1",
+      "status": "complete",
+      "completeness_score": 0.55,
+      "confidence_score": 0.45,
+      "creator_strengths": [
+        {
+          "strength": "Led product launch",
+          "rationale": "The interview repeatedly grounded this in \"Cross-functional launch\".",
+          "supporting_evidence": [
+            "Cross-functional launch"
+          ]
+        }
+      ],
+      "content_direction_hypotheses": [
+        {
+          "direction": "Find a clearer product and content direction.",
+          "why_fit": [
+            "Led product launch",
+            "Rebuilt onboarding"
+          ],
+          "first_formats": [
+            "short post",
+            "note",
+            "thread"
+          ]
+        }
+      ],
+      "creator_risks": [
+        {
+          "risk": "direction is still early",
+          "severity": "medium",
+          "rationale": "The current view is grounded in interview highlights, not yet validated with publishing feedback."
+        }
+      ],
+      "evidence_index": {
+        "Led product launch": [
+          "Cross-functional launch"
+        ],
+        "Rebuilt onboarding": [
+          "Onboarding rebuild"
+        ],
+        "Wrote internal guides": [
+          "Internal guides"
+        ],
+        "Coached teammates": [
+          "Coaching"
+        ],
+        "Energized by writing": [
+          "Writing signal"
+        ]
+      }
+    },
+    "mentor_matching_packet": {
+      "packet_type": "mentor_matching",
+      "version": "v1",
+      "status": "complete",
+      "mentors": [
+        {
+          "mentor_id": "m_010",
+          "mentor_name": "艾米丽·魏斯 (Emily Weiss)",
+          "matching_rationale": "This mentor reflects a 内容到电商的先驱 (Content-to-Commerce Pioneer) path that can pressure-test Find a clearer product and content direction..",
+          "energy_resonance_score": 0.78,
+          "atomic_actions": [
+            "Write a one-paragraph memo on how Find a clearer product and content direction. becomes concrete in the next 30 days.",
+            "Extract one operating principle from 艾米丽·魏斯 (Emily Weiss) and test it in a real work decision this week."
+          ],
+          "persona_voice_sample": null
+        },
+        {
+          "mentor_id": "m_008",
+          "mentor_name": "蕾哈娜 (Rihanna)",
+          "matching_rationale": "This mentor reflects a 商业化影响力专家 (Inclusivity Tycoon) path that can pressure-test Find a clearer product and content direction..",
+          "energy_resonance_score": 0.82,
+          "atomic_actions": [
+            "Write a one-paragraph memo on how Find a clearer product and content direction. becomes concrete in the next 30 days.",
+            "Extract one operating principle from 蕾哈娜 (Rihanna) and test it in a real work decision this week."
+          ],
+          "persona_voice_sample": null
+        },
+        {
+          "mentor_id": "m_029",
+          "mentor_name": "雅诗·兰黛 (Estée Lauder)",
+          "matching_rationale": "This mentor reflects a 体验营销鼻祖 (Experience Pioneer) path that can pressure-test Find a clearer product and content direction..",
+          "energy_resonance_score": 0.86,
+          "atomic_actions": [
+            "Write a one-paragraph memo on how Find a clearer product and content direction. becomes concrete in the next 30 days.",
+            "Extract one operating principle from 雅诗·兰黛 (Estée Lauder) and test it in a real work decision this week."
+          ],
+          "persona_voice_sample": null
+        }
+      ]
+    }
+  },
+  "report": {
+    "report_type": "ai_talent_report",
+    "version": "v1",
+    "title": "AI Talent 职业天赋发现报告",
+    "executive_summary": "Current momentum points toward Find a clearer product and content direction., anchored by Led product launch, Rebuilt onboarding.",
+    "personal_narrative": "You are translating experience from I led a cross-functional launch and aligned engineering, design, and GTM. into a more intentional next move around Find a clearer product and content direction..",
+    "talent_dimension_tags": [
+      {
+        "name": "Led product launch",
+        "score": 85.0,
+        "description": "The interview repeatedly grounded this in \"Cross-functional launch\"."
+      },
+      {
+        "name": "Rebuilt onboarding",
+        "score": 85.0,
+        "description": "The interview repeatedly grounded this in \"Onboarding rebuild\"."
+      },
+      {
+        "name": "Led product launch",
+        "score": 88.0,
+        "description": "The interview repeatedly grounded this in \"Cross-functional launch\"."
+      },
+      {
+        "name": "Wrote internal guides",
+        "score": 78.0,
+        "description": "Signal grounded in intake evidence: Wrote internal guides."
+      },
+      {
+        "name": "Coached teammates",
+        "score": 78.0,
+        "description": "Signal grounded in intake evidence: Coached teammates."
+      },
+      {
+        "name": "Energized by writing",
+        "score": 78.0,
+        "description": "Signal grounded in intake evidence: Energized by writing."
+      }
+    ],
+    "mentor_roster": [
+      {
+        "name": "艾米丽·魏斯 (Emily Weiss)",
+        "rationale": "This mentor reflects a 内容到电商的先驱 (Content-to-Commerce Pioneer) path that can pressure-test Find a clearer product and content direction..",
+        "resonance_score": 0.78,
+        "atomic_actions": [
+          "Write a one-paragraph memo on how Find a clearer product and content direction. becomes concrete in the next 30 days.",
+          "Extract one operating principle from 艾米丽·魏斯 (Emily Weiss) and test it in a real work decision this week."
+        ]
+      },
+      {
+        "name": "蕾哈娜 (Rihanna)",
+        "rationale": "This mentor reflects a 商业化影响力专家 (Inclusivity Tycoon) path that can pressure-test Find a clearer product and content direction..",
+        "resonance_score": 0.82,
+        "atomic_actions": [
+          "Write a one-paragraph memo on how Find a clearer product and content direction. becomes concrete in the next 30 days.",
+          "Extract one operating principle from 蕾哈娜 (Rihanna) and test it in a real work decision this week."
+        ]
+      },
+      {
+        "name": "雅诗·兰黛 (Estée Lauder)",
+        "rationale": "This mentor reflects a 体验营销鼻祖 (Experience Pioneer) path that can pressure-test Find a clearer product and content direction..",
+        "resonance_score": 0.86,
+        "atomic_actions": [
+          "Write a one-paragraph memo on how Find a clearer product and content direction. becomes concrete in the next 30 days.",
+          "Extract one operating principle from 雅诗·兰黛 (Estée Lauder) and test it in a real work decision this week."
+        ]
+      }
+    ],
+    "workplace_strengths": [
+      "Led product launch"
+    ],
+    "creator_strengths": [
+      "Led product launch"
+    ],
+    "direction_signals": [
+      "Find a clearer product and content direction."
+    ],
+    "shareable_summary": "This report reframed my career direction through mentors like 艾米丽·魏斯 (Emily Weiss), 蕾哈娜 (Rihanna), 雅诗·兰黛 (Estée Lauder).",
+    "source_packets": [
+      "intake",
+      "narrative_v2",
+      "workplace_strength",
+      "creator_strength_v2",
+      "mentor_matching"
+    ]
+  }
+}

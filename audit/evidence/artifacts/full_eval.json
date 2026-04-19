@@ -1,0 +1,574 @@
+[
+  {
+    "case_id": "full-pipeline-writing-operator",
+    "passed": true,
+    "score": 1.0,
+    "task_results": [
+      {
+        "task_id": "T1",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T1.highlight_count",
+            "passed": true,
+            "expected": ">=5",
+            "actual": "5",
+            "message": ""
+          },
+          {
+            "check_id": "T1.evidence_non_empty",
+            "passed": true,
+            "expected": "all evidence non-empty",
+            "actual": "0 empty: []",
+            "message": ""
+          },
+          {
+            "check_id": "T1.energy_observation",
+            "passed": true,
+            "expected": "non-empty and != LOW_SIGNAL",
+            "actual": "FACTUAL",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T2",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T2.fields_complete",
+            "passed": true,
+            "expected": "all title/summary/category non-empty",
+            "actual": "0 incomplete: []",
+            "message": ""
+          },
+          {
+            "check_id": "T2.no_duplicate_highlights",
+            "passed": true,
+            "expected": "0 duplicates",
+            "actual": "0 duplicates",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T3",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T3.collection_status",
+            "passed": true,
+            "expected": "complete or partial",
+            "actual": "complete",
+            "message": ""
+          },
+          {
+            "check_id": "T3.completeness_score",
+            "passed": true,
+            "expected": ">=0.8 or partial",
+            "actual": "1.0",
+            "message": ""
+          },
+          {
+            "check_id": "T3.turn_count",
+            "passed": true,
+            "expected": "5-10",
+            "actual": "5",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T4",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T4.strength_signals",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "5",
+            "message": ""
+          },
+          {
+            "check_id": "T4.current_background",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "5",
+            "message": ""
+          },
+          {
+            "check_id": "T4.evidence_index",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "5",
+            "message": ""
+          },
+          {
+            "check_id": "T4.career_goal",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "1",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T5",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T5.core_narrative",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "253",
+            "message": ""
+          },
+          {
+            "check_id": "T5.narrative_themes",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "3",
+            "message": ""
+          },
+          {
+            "check_id": "T5.supporting_evidence",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "3",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T6",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T6.strengths_non_empty",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "2",
+            "message": ""
+          },
+          {
+            "check_id": "T6.rationale_non_empty",
+            "passed": true,
+            "expected": "all rationale non-empty",
+            "actual": "0 empty",
+            "message": ""
+          },
+          {
+            "check_id": "T6.core_secondary_split",
+            "passed": true,
+            "expected": "both non-empty",
+            "actual": "core=1, secondary=1",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T7",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T7.strengths_non_empty",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "1",
+            "message": ""
+          },
+          {
+            "check_id": "T7.rationale_non_empty",
+            "passed": true,
+            "expected": "all rationale non-empty",
+            "actual": "0 empty",
+            "message": ""
+          },
+          {
+            "check_id": "T7.creator_risks",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "1",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T8",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T8.talent_tags_count",
+            "passed": true,
+            "expected": "1-7",
+            "actual": "6",
+            "message": ""
+          },
+          {
+            "check_id": "T8.mentor_roster_count",
+            "passed": true,
+            "expected": "3",
+            "actual": "3",
+            "message": ""
+          },
+          {
+            "check_id": "T8.shareable_summary",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "120",
+            "message": ""
+          },
+          {
+            "check_id": "T8.summary_has_mentor",
+            "passed": true,
+            "expected": "contains mentor name",
+            "actual": "This report reframed my career direction through mentors like 艾米丽·魏斯 (Emily Weis",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T9",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T9.mentor_count",
+            "passed": true,
+            "expected": "3",
+            "actual": "3",
+            "message": ""
+          },
+          {
+            "check_id": "T9.no_duplicate",
+            "passed": true,
+            "expected": "all unique",
+            "actual": "['m_010', 'm_008', 'm_029']",
+            "message": ""
+          },
+          {
+            "check_id": "T9.rationale_non_empty",
+            "passed": true,
+            "expected": "all non-empty",
+            "actual": "0 empty",
+            "message": ""
+          },
+          {
+            "check_id": "T9.score_range",
+            "passed": true,
+            "expected": "all in [0,1]",
+            "actual": "0 out of range",
+            "message": ""
+          },
+          {
+            "check_id": "T9.actions_non_empty",
+            "passed": true,
+            "expected": "all non-empty",
+            "actual": "0 empty",
+            "message": ""
+          },
+          {
+            "check_id": "T9.archetype_diversity",
+            "passed": true,
+            "expected": "not all same archetype",
+            "actual": "['内容到电商的先驱 (Content-to-Commerce Pioneer)', '商业化影响力专家 (Inclusivity Tycoon)', '体验营销鼻祖 (Experience Pioneer)']",
+            "message": ""
+          },
+          {
+            "check_id": "T9.intake_grounding",
+            "passed": true,
+            "expected": "non-empty strength signals",
+            "actual": "5",
+            "message": ""
+          }
+        ]
+      }
+    ],
+    "failures": []
+  },
+  {
+    "case_id": "full-pipeline-brand-builder",
+    "passed": true,
+    "score": 1.0,
+    "task_results": [
+      {
+        "task_id": "T1",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T1.highlight_count",
+            "passed": true,
+            "expected": ">=5",
+            "actual": "5",
+            "message": ""
+          },
+          {
+            "check_id": "T1.evidence_non_empty",
+            "passed": true,
+            "expected": "all evidence non-empty",
+            "actual": "0 empty: []",
+            "message": ""
+          },
+          {
+            "check_id": "T1.energy_observation",
+            "passed": true,
+            "expected": "non-empty and != LOW_SIGNAL",
+            "actual": "EXPRESSIVE",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T2",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T2.fields_complete",
+            "passed": true,
+            "expected": "all title/summary/category non-empty",
+            "actual": "0 incomplete: []",
+            "message": ""
+          },
+          {
+            "check_id": "T2.no_duplicate_highlights",
+            "passed": true,
+            "expected": "0 duplicates",
+            "actual": "0 duplicates",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T3",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T3.collection_status",
+            "passed": true,
+            "expected": "complete or partial",
+            "actual": "complete",
+            "message": ""
+          },
+          {
+            "check_id": "T3.completeness_score",
+            "passed": true,
+            "expected": ">=0.8 or partial",
+            "actual": "1.0",
+            "message": ""
+          },
+          {
+            "check_id": "T3.turn_count",
+            "passed": true,
+            "expected": "5-10",
+            "actual": "5",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T4",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T4.strength_signals",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "5",
+            "message": ""
+          },
+          {
+            "check_id": "T4.current_background",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "5",
+            "message": ""
+          },
+          {
+            "check_id": "T4.evidence_index",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "5",
+            "message": ""
+          },
+          {
+            "check_id": "T4.career_goal",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "1",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T5",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T5.core_narrative",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "261",
+            "message": ""
+          },
+          {
+            "check_id": "T5.narrative_themes",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "3",
+            "message": ""
+          },
+          {
+            "check_id": "T5.supporting_evidence",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "3",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T6",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T6.strengths_non_empty",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "2",
+            "message": ""
+          },
+          {
+            "check_id": "T6.rationale_non_empty",
+            "passed": true,
+            "expected": "all rationale non-empty",
+            "actual": "0 empty",
+            "message": ""
+          },
+          {
+            "check_id": "T6.core_secondary_split",
+            "passed": true,
+            "expected": "both non-empty",
+            "actual": "core=1, secondary=1",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T7",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T7.strengths_non_empty",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "1",
+            "message": ""
+          },
+          {
+            "check_id": "T7.rationale_non_empty",
+            "passed": true,
+            "expected": "all rationale non-empty",
+            "actual": "0 empty",
+            "message": ""
+          },
+          {
+            "check_id": "T7.creator_risks",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "1",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T8",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T8.talent_tags_count",
+            "passed": true,
+            "expected": "1-7",
+            "actual": "6",
+            "message": ""
+          },
+          {
+            "check_id": "T8.mentor_roster_count",
+            "passed": true,
+            "expected": "3",
+            "actual": "3",
+            "message": ""
+          },
+          {
+            "check_id": "T8.shareable_summary",
+            "passed": true,
+            "expected": "non-empty",
+            "actual": "120",
+            "message": ""
+          },
+          {
+            "check_id": "T8.summary_has_mentor",
+            "passed": true,
+            "expected": "contains mentor name",
+            "actual": "This report reframed my career direction through mentors like 艾米丽·魏斯 (Emily Weis",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "task_id": "T9",
+        "passed": true,
+        "checks": [
+          {
+            "check_id": "T9.mentor_count",
+            "passed": true,
+            "expected": "3",
+            "actual": "3",
+            "message": ""
+          },
+          {
+            "check_id": "T9.no_duplicate",
+            "passed": true,
+            "expected": "all unique",
+            "actual": "['m_010', 'm_008', 'm_029']",
+            "message": ""
+          },
+          {
+            "check_id": "T9.rationale_non_empty",
+            "passed": true,
+            "expected": "all non-empty",
+            "actual": "0 empty",
+            "message": ""
+          },
+          {
+            "check_id": "T9.score_range",
+            "passed": true,
+            "expected": "all in [0,1]",
+            "actual": "0 out of range",
+            "message": ""
+          },
+          {
+            "check_id": "T9.actions_non_empty",
+            "passed": true,
+            "expected": "all non-empty",
+            "actual": "0 empty",
+            "message": ""
+          },
+          {
+            "check_id": "T9.archetype_diversity",
+            "passed": true,
+            "expected": "not all same archetype",
+            "actual": "['内容到电商的先驱 (Content-to-Commerce Pioneer)', '商业化影响力专家 (Inclusivity Tycoon)', '体验营销鼻祖 (Experience Pioneer)']",
+            "message": ""
+          },
+          {
+            "check_id": "T9.intake_grounding",
+            "passed": true,
+            "expected": "non-empty strength signals",
+            "actual": "5",
+            "message": ""
+          }
+        ]
+      }
+    ],
+    "failures": []
+  }
+]

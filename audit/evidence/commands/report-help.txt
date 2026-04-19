@@ -1,0 +1,9 @@
+﻿usage: ai-talent report [-h] {pdf,poster} ...
+
+positional arguments:
+  {pdf,poster}
+    pdf         Render a report JSON payload to PDF.
+    poster      Render a report JSON payload to an SVG poster.
+
+options:
+  -h, --help    show this help message and exit

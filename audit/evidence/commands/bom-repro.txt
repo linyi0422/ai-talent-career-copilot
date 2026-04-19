@@ -1,0 +1,24 @@
+﻿python : Traceback (most recent call last):
+所在位置 行:8 字符: 1
++ python -m ai_talent health workflow --input audit\evidence\commands\b ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\nings\Desktop\��Ŀ\AI-Talent\ai_talent\__main__.py", line 5, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\nings\Desktop\��Ŀ\AI-Talent\ai_talent\cli.py", line 92, in main
+    return handle_workflow_health(args.input)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nings\Desktop\��Ŀ\AI-Talent\ai_talent\cli.py", line 194, in handle_workflow_health
+    payload = _load_json(input_path)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nings\Desktop\��Ŀ\AI-Talent\ai_talent\cli.py", line 207, in _load_json
+    return json.loads(path.read_text(encoding="utf-8"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nings\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 335, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)

@@ -1,0 +1,71 @@
+﻿## main...origin/main
+ M .gitignore
+ D Agent-Eval.md
+ M README.md
+ M ai_talent/__init__.py
+ D ai_talent/backend_workflow.py
+ D ai_talent/eval_runner.py
+ D ai_talent/evaluation.py
+ D ai_talent/product_eval_runner.py
+ D ai_talent/product_evaluation.py
+ D ai_talent/product_report.py
+ D ai_talent/product_workflow.py
+ D ai_talent/profile_agent.py
+ D docs/agent-evaluation-plan-template.md
+ M docs/ai-talent-evaluation-plan.md
+ D docs/eval-case-template-v0.md
+ D docs/introduction.md
+ D docs/project-progress.md
+ M eval_cases/full_pipeline_cases.json
+ M eval_cases/product_workflow_cases.json
+ M eval_cases/workflow_cases.json
+ D publish/agent-evaluation-plan/README.md
+ D publish/agent-evaluation-plan/SKILL.md
+ D publish/agent-evaluation-plan/agents/openai.yaml
+ D publish/agent-evaluation-plan/assets/agent-evaluation-plan-template.md
+ D publish/agent-evaluation-plan/docs/agent-evaluation-plan-template.md
+ D publish/agent-evaluation-plan/references/agent-eval.md
+ D skills/agent-evaluation-plan/SKILL.md
+ D skills/agent-evaluation-plan/agents/openai.yaml
+ D skills/agent-evaluation-plan/assets/agent-evaluation-plan-template.md
+ D skills/agent-evaluation-plan/references/agent-eval.md
+ D tests/test_backend_workflow.py
+ D tests/test_eval_runner.py
+ D tests/test_evaluation.py
+ D tests/test_product_eval_runner.py
+ D tests/test_product_evaluation.py
+ D tests/test_product_report.py
+ D tests/test_product_workflow.py
+ D tests/test_profile_agent.py
+?? DESIGN.md
+?? PRD.md
+?? ai_talent/__main__.py
+?? ai_talent/cli.py
+?? ai_talent/debug_tool.py
+?? ai_talent/eval/
+?? ai_talent/graphs/
+?? ai_talent/mentors.json
+?? ai_talent/prompts/
+?? ai_talent/references/
+?? ai_talent/reporting/
+?? ai_talent/runtime/
+?? ai_talent/schemas/
+?? ai_talent/services/
+?? api-key
+?? audit/
+?? docs/acceptance.md
+?? docs/architecture.md
+?? eval_cases/mentor_matching_cases.json
+?? eval_cases/multi_turn_drift_cases.json
+?? legacy/
+?? legacy_backup/
+?? output_tmp/
+?? plan.md
+?? pyproject.toml
+?? skills/superpowers/
+?? tests/conftest.py
+?? tests/eval/
+?? tests/graphs/
+?? tests/reporting/
+?? tests/test_cli.py
+?? workshop-facilitation.skill

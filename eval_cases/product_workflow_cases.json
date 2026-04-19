@@ -1,55 +1,205 @@
 [
   {
-    "case_id": "product-transition-expression-path",
-    "description": "A product lead exploring a shift toward writing and career guidance.",
-    "answers": [
-      "我最近最想弄明白的是，自己接下来应该继续做产品，还是更认真地转向写作和职业咨询。",
-      "我现在在新加坡一家AI公司做产品负责人。",
-      "如果要挑几段经历，大概是大学做校园媒体、第一份工作进互联网做产品、后来独立负责一个AI项目、再后来有一段时间burnout开始怀疑方向、最近重新开始写作和分享。",
-      "最能证明我能力的一次，是我第一次独立把一个跨团队的AI项目从0推进到上线，当时要协调工程、设计和业务，最后真的落地了。",
-      "真正让我意识到方向会变，是项目做完以后，我发现自己最有能量的部分不是排需求，而是把复杂东西讲清楚、帮助别人理解。",
-      "如果要说不太顺利的一段，是后来有一阵子我明显 burnout，那段时间逼着我重新看自己到底想过什么样的工作生活。",
-      "开始被别人看见表达能力，是我把这些思考写成文章和分享之后，陆续有人来找我聊职业转型和表达这件事。",
-      "还有一个我不想漏掉的节点，是大学做校园媒体的时候，我第一次意识到自己很喜欢用内容和采访去理解别人。"
-    ],
-    "profile_llm_mode": "rule",
-    "product_workflow_mode": "rule",
+    "case_id": "workflow-packet-creator-bias",
+    "description": "Profile-packet start for a product operator with strong creator and explanation signals.",
+    "profile_packet": {
+      "collection_status": "complete",
+      "completeness_score": 1.0,
+      "basic_info": {
+        "name": "Taylor",
+        "current_role_or_stage": "Product Manager",
+        "location": "Singapore",
+        "career_history_summary": [
+          "Moved from operations into product.",
+          "Built internal writing systems for cross-functional teams."
+        ],
+        "goals": [
+          "Build an independent writing practice around product and career design."
+        ],
+        "interests": [
+          "writing",
+          "career design",
+          "teaching"
+        ]
+      },
+      "current_focus": {
+        "core_question": "How should I combine product work with visible writing?",
+        "current_stage": "transition",
+        "constraints": [
+          "limited time"
+        ]
+      },
+      "highlight_moments": [
+        {
+          "id": "h1",
+          "title": "Led product launch",
+          "summary": "I led a cross-functional launch and aligned engineering, design, and GTM.",
+          "category": "achievement",
+          "evidence": [
+            "Cross-functional launch"
+          ]
+        },
+        {
+          "id": "h2",
+          "title": "Rebuilt onboarding",
+          "summary": "I rebuilt onboarding after customer interviews and improved activation.",
+          "category": "achievement",
+          "evidence": [
+            "Onboarding rebuild"
+          ]
+        },
+        {
+          "id": "h3",
+          "title": "Wrote internal guides",
+          "summary": "I wrote internal guides that other teams reused.",
+          "category": "leadership_expression",
+          "evidence": [
+            "Internal guides"
+          ]
+        },
+        {
+          "id": "h4",
+          "title": "Coached teammates",
+          "summary": "I coached teammates through ambiguous projects and kept momentum high.",
+          "category": "leadership_expression",
+          "evidence": [
+            "Coaching"
+          ]
+        },
+        {
+          "id": "h5",
+          "title": "Energized by writing",
+          "summary": "I enjoy turning messy experience into writing people can act on.",
+          "category": "identity_anchor",
+          "evidence": [
+            "Writing signal"
+          ]
+        }
+      ],
+      "energy_observation": "EXPRESSIVE",
+      "contradiction_flags": [],
+      "missing_fields": []
+    },
+    "workflow_llm_mode": "rule",
     "min_overall_ratio": 0.75,
     "required_packets": [
       "intake_packet",
       "narrative_packet_v2",
       "workplace_strength_packet",
-      "creator_strength_packet_v2"
+      "creator_strength_packet_v2",
+      "mentor_matching_packet"
     ],
-    "required_markers": [
-      "表达",
-      "咨询"
+    "required_markers": [],
+    "expected_mentors": [
+      "m_010",
+      "m_008",
+      "m_029"
+    ],
+    "anti_match_mentors": [
+      "m_022",
+      "m_019"
     ]
   },
   {
-    "case_id": "operator-stability-product-case",
-    "description": "An operator profile with stable management strengths and weaker creator pull.",
-    "answers": [
-      "我这次最想弄明白的是，自己是继续在运营管理这条路上往上走，还是做一点更轻的调整。",
-      "我现在在上海一家消费公司做运营负责人，已经做了七年。",
-      "如果选几段经历，大概是刚毕业做线下运营、后来带团队搭体系、疫情期间扛过一次组织调整、再后来把区域业务做到公司前几名、最近开始重新想长期生活节奏。",
-      "最能证明我能力的一次，是我带着一个很分散的团队把区域业务从混乱状态拉回正轨。",
-      "一个方向变化的节点，是我越来越发现自己擅长稳定系统、带团队和控节奏，不太想做太高频的公开表达。",
-      "一段不太顺利的经历，是疫情期间组织变化很大，我一边保业务一边保团队状态，那次以后我更重视长期节奏。",
-      "如果只留几个节点，我会留下刚毕业一线做运营、第一次带团队、疫情期间稳住业务、把区域做到前列、以及最近重新判断长期生活方式。"
-    ],
-    "profile_llm_mode": "rule",
-    "product_workflow_mode": "rule",
+    "case_id": "workflow-packet-ai-operator",
+    "description": "Profile-packet start for an AI operations leader with stronger tech and systems orientation.",
+    "profile_packet": {
+      "collection_status": "complete",
+      "completeness_score": 1.0,
+      "basic_info": {
+        "name": "Jordan",
+        "current_role_or_stage": "AI Operations Lead",
+        "location": "Shanghai",
+        "career_history_summary": [
+          "Scaled operating cadence for a fast-growing AI team.",
+          "Built cross-functional systems between product, ops, and customer success."
+        ],
+        "goals": [
+          "Grow into an AI operations and product strategy leader."
+        ],
+        "interests": [
+          "systems",
+          "execution",
+          "coaching"
+        ]
+      },
+      "current_focus": {
+        "core_question": "How do I become a stronger AI operator without losing the systems work I enjoy?",
+        "current_stage": "growth",
+        "constraints": [
+          "small team",
+          "high ambiguity"
+        ]
+      },
+      "highlight_moments": [
+        {
+          "id": "h1",
+          "title": "Built operating cadence",
+          "summary": "I built the weekly operating review that aligned product, ops, and support.",
+          "category": "achievement",
+          "evidence": [
+            "Weekly AI operating review"
+          ]
+        },
+        {
+          "id": "h2",
+          "title": "Scaled onboarding",
+          "summary": "I standardized onboarding for new operators and reduced ramp time.",
+          "category": "achievement",
+          "evidence": [
+            "Standardized onboarding"
+          ]
+        },
+        {
+          "id": "h3",
+          "title": "Clarified execution risk",
+          "summary": "I usually surface execution risk before it becomes a fire drill.",
+          "category": "leadership_expression",
+          "evidence": [
+            "Risk review memos"
+          ]
+        },
+        {
+          "id": "h4",
+          "title": "Coached managers",
+          "summary": "I coached new managers on how to run stable operating rituals.",
+          "category": "leadership_expression",
+          "evidence": [
+            "Manager coaching"
+          ]
+        },
+        {
+          "id": "h5",
+          "title": "Systems thinker",
+          "summary": "I get energy from turning messy execution into a repeatable system.",
+          "category": "identity_anchor",
+          "evidence": [
+            "System design energy"
+          ]
+        }
+      ],
+      "energy_observation": "STEADY",
+      "contradiction_flags": [],
+      "missing_fields": []
+    },
+    "workflow_llm_mode": "rule",
     "min_overall_ratio": 0.72,
     "required_packets": [
       "intake_packet",
       "narrative_packet_v2",
       "workplace_strength_packet",
-      "creator_strength_packet_v2"
+      "creator_strength_packet_v2",
+      "mentor_matching_packet"
     ],
-    "required_markers": [
-      "团队",
-      "长期"
+    "required_markers": [],
+    "expected_mentors": [
+      "m_007",
+      "m_026",
+      "m_003"
+    ],
+    "anti_match_mentors": [
+      "m_029",
+      "m_030"
     ]
   }
 ]

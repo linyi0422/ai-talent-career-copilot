@@ -1,0 +1,4 @@
+﻿{
+  "probe": true,
+  "source": "powershell-set-content-utf8"
+}

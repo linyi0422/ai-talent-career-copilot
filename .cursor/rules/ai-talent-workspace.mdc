@@ -1,0 +1,14 @@
+---
+description: AI-Talent workspace hygiene and verification rules
+alwaysApply: true
+---
+
+# AI-Talent Workspace Rules
+
+Read `AGENTS.md` for the full workspace contract.
+
+- Keep scratch output in `.tmp/`, `output_tmp/`, or `output/`.
+- Do not delete `tests/visual/baseline/` during cleanup.
+- Use `python -m ai_talent workspace doctor` to inspect generated files and local secrets.
+- Use `python -m ai_talent workspace clean` for dry runs and `python -m ai_talent workspace clean --apply` only when cleanup is intentional.
+- If PDF or poster code changes, run `python -m ai_talent visual render` and inspect the PNG snapshots.

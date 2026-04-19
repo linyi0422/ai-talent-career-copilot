@@ -1,0 +1,51 @@
+{
+  "ontology_version": "1.0",
+  "frameworks": {
+    "clifton_strengths": {
+      "name": "CliftonStrengths (盖洛普)",
+      "description": "基于 34 个才干维度，分为四大领域，用于识别个人成就的方法论。",
+      "domains": {
+        "executing": {
+          "label": "执行力",
+          "talents": ["成就", "统筹", "信仰", "公平", "审慎", "纪律", "专注", "责任", "排难"]
+        },
+        "influencing": {
+          "label": "影响力",
+          "talents": ["活泼", "沟通", "竞争", "完美", "自信", "统率", "取悦"]
+        },
+        "relationship_building": {
+          "label": "关系建立",
+          "talents": ["适应", "关联", "伯乐", "共情", "和谐", "包容", "个别", "积极", "交往"]
+        },
+        "strategic_thinking": {
+          "label": "战略思维",
+          "talents": ["分析", "背景", "远见", "搜集", "理念", "学习", "战略", "思维"]
+        }
+      }
+    },
+    "via_strengths": {
+      "name": "VIA Character Strengths (性格优势)",
+      "description": "24 个普适的性格美德，关注个体的内核稳定性与内在美感。",
+      "categories": {
+        "wisdom": ["创造力", "好奇心", "评判思维", "好学", "洞察力"],
+        "courage": ["勇敢", "毅力", "诚实", "热情"],
+        "humanity": ["爱", "友善", "社交智慧"],
+        "justice": ["团队协作", "公正", "领导力"],
+        "temperance": ["宽容", "谦虚", "审慎", "自我调节"],
+        "transcendence": ["审美力", "感恩", "希望", "幽默", "灵性"]
+      }
+    },
+    "riasec_holland": {
+      "name": "RIASEC (霍兰德职业兴趣)",
+      "description": "六大职业兴趣类型，用于建立人与职业环境的匹配模型。",
+      "types": {
+        "realistic": "实际型：喜欢操作工具和机器，追求具体结果。",
+        "investigative": "研究型：喜欢观察、学习、研究，追求真理。",
+        "artistic": "艺术型：喜欢自由、非结构化的活动，追求自我表达。",
+        "social": "社会型：喜欢与人打交道，追求服务他人。",
+        "enterprising": "企业型：喜欢影响和领导他人，追求组织目标。",
+        "conventional": "常规型：喜欢有序、规范的活动，追求效率与准确性。"
+      }
+    }
+  }
+}

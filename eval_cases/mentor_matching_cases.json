@@ -1,0 +1,196 @@
+[
+  {
+    "case_id": "mentor-match-content-transition",
+    "description": "Profile-packet start for a user moving from product work toward content and advisory work.",
+    "profile_packet": {
+      "collection_status": "complete",
+      "completeness_score": 1.0,
+      "basic_info": {
+        "name": "Alex",
+        "current_role_or_stage": "Product Lead",
+        "location": "Singapore",
+        "career_history_summary": [
+          "Led zero-to-one AI product work.",
+          "Ran an interview-driven newsletter for peers."
+        ],
+        "goals": [
+          "Shift toward content, teaching, and advisory work."
+        ],
+        "interests": [
+          "writing",
+          "media",
+          "complexity reduction"
+        ]
+      },
+      "current_focus": {
+        "core_question": "How do I leverage my product background into a creator career?",
+        "current_stage": "career transition",
+        "constraints": []
+      },
+      "highlight_moments": [
+        {
+          "id": "h1",
+          "title": "Scaled AI product",
+          "summary": "Coordinated engineering and business to launch a zero-to-one AI tool.",
+          "category": "achievement",
+          "evidence": [
+            "launched AI project from scratch"
+          ]
+        },
+        {
+          "id": "h2",
+          "title": "Interviewed founders",
+          "summary": "Ran a small interview series that people shared for its clarity.",
+          "category": "achievement",
+          "evidence": [
+            "founder interview series"
+          ]
+        },
+        {
+          "id": "h3",
+          "title": "Explained complexity",
+          "summary": "People come to me when they need a complex topic turned into a clear story.",
+          "category": "leadership_expression",
+          "evidence": [
+            "internal explainers"
+          ]
+        },
+        {
+          "id": "h4",
+          "title": "Wrote public notes",
+          "summary": "I published short notes and essays about product lessons.",
+          "category": "leadership_expression",
+          "evidence": [
+            "public writing habit"
+          ]
+        },
+        {
+          "id": "h5",
+          "title": "Energized by narrative work",
+          "summary": "Writing and content work gives me more energy than roadmap reviews.",
+          "category": "identity_anchor",
+          "evidence": [
+            "creator energy"
+          ]
+        }
+      ],
+      "energy_observation": "EXPRESSIVE",
+      "contradiction_flags": [],
+      "missing_fields": []
+    },
+    "workflow_llm_mode": "rule",
+    "min_overall_ratio": 0.7,
+    "required_packets": [
+      "intake_packet",
+      "mentor_matching_packet"
+    ],
+    "required_markers": [],
+    "expected_mentors": [
+      "m_010",
+      "m_008",
+      "m_029"
+    ],
+    "anti_match_mentors": [
+      "m_022",
+      "m_019"
+    ]
+  },
+  {
+    "case_id": "mentor-match-brand-builder",
+    "description": "Profile-packet start for a beauty and brand operator with strong aesthetic and community instincts.",
+    "profile_packet": {
+      "collection_status": "complete",
+      "completeness_score": 1.0,
+      "basic_info": {
+        "name": "Mina",
+        "current_role_or_stage": "Brand Strategy Lead",
+        "location": "Shanghai",
+        "career_history_summary": [
+          "Worked across beauty brand campaigns and launch strategy.",
+          "Built community feedback loops for fashion and skincare products."
+        ],
+        "goals": [
+          "Build a stronger beauty and brand platform."
+        ],
+        "interests": [
+          "brand",
+          "beauty",
+          "aesthetic systems"
+        ]
+      },
+      "current_focus": {
+        "core_question": "How can I grow from campaign execution into long-term brand building?",
+        "current_stage": "growth",
+        "constraints": [
+          "small team"
+        ]
+      },
+      "highlight_moments": [
+        {
+          "id": "h1",
+          "title": "Launched beauty line",
+          "summary": "Led a multi-channel beauty launch with strong repeat purchase.",
+          "category": "achievement",
+          "evidence": [
+            "beauty launch growth"
+          ]
+        },
+        {
+          "id": "h2",
+          "title": "Built community loop",
+          "summary": "Set up customer feedback rituals for a fashion and skincare audience.",
+          "category": "achievement",
+          "evidence": [
+            "community feedback ritual"
+          ]
+        },
+        {
+          "id": "h3",
+          "title": "Translated aesthetic taste",
+          "summary": "I can turn aesthetic intuition into a brand brief customers understand.",
+          "category": "leadership_expression",
+          "evidence": [
+            "brand brief synthesis"
+          ]
+        },
+        {
+          "id": "h4",
+          "title": "Aligned cross-functional launch",
+          "summary": "I aligned merchandising, creative, and channel teams around one launch brief.",
+          "category": "leadership_expression",
+          "evidence": [
+            "cross-functional brand launch"
+          ]
+        },
+        {
+          "id": "h5",
+          "title": "Brand energy",
+          "summary": "I feel most energized when building a coherent beauty brand world.",
+          "category": "identity_anchor",
+          "evidence": [
+            "brand world energy"
+          ]
+        }
+      ],
+      "energy_observation": "EXPRESSIVE",
+      "contradiction_flags": [],
+      "missing_fields": []
+    },
+    "workflow_llm_mode": "rule",
+    "min_overall_ratio": 0.7,
+    "required_packets": [
+      "intake_packet",
+      "mentor_matching_packet"
+    ],
+    "required_markers": [],
+    "expected_mentors": [
+      "m_001",
+      "m_025",
+      "m_030"
+    ],
+    "anti_match_mentors": [
+      "m_022",
+      "m_026"
+    ]
+  }
+]
