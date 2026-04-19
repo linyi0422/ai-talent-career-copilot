@@ -68,7 +68,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     visual = subparsers.add_parser("visual", help="Visual regression helpers.")
     visual_sub = visual.add_subparsers(dest="visual_command", required=True)
     visual_render = visual_sub.add_parser("render", help="Render fixed visual regression cases to snapshots.")
-    visual_render.add_argument("--cases", type=Path, default=Path("eval_cases/full_pipeline_cases.json"))
+    visual_render.add_argument("--cases", type=Path, default=Path("eval_cases/pipeline/full_pipeline_cases.json"))
     visual_render.add_argument("--case-id", action="append", dest="case_ids")
     visual_render.add_argument("--output-dir", type=Path, default=Path(".tmp/visual-regression/current"))
     visual_accept = visual_sub.add_parser("accept", help="Copy the latest snapshot set into the tracked baseline directory.")

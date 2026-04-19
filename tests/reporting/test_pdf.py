@@ -39,7 +39,7 @@ def test_poster_export_creates_svg(tmp_path, sample_workflow_result: dict) -> No
 
 
 def test_poster_export_keeps_all_brand_mentors_visible(tmp_path) -> None:
-    case = next(case for case in load_eval_cases("eval_cases/full_pipeline_cases.json") if case.case_id == "full-pipeline-brand-builder")
+    case = next(case for case in load_eval_cases("eval_cases/pipeline/full_pipeline_cases.json") if case.case_id == "full-pipeline-brand-builder")
     profile_packet = run_profile_interview(case.answers, llm_mode=case.profile_llm_mode)
     workflow_result = run_talent_workflow(profile_packet, llm_mode=case.workflow_llm_mode)
     report = assemble_talent_report(workflow_result)

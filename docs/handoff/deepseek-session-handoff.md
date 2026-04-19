@@ -20,6 +20,8 @@ Provider behavior must be fail-visible:
 - Checkpoint before DeepSeek mainline work: commit `48be953 checkpoint: pre deepseek mainline`.
 - Current branch before final handoff commit: `checkpoint-pre-deepseek-mainline-20260419`.
 - Local DeepSeek WIP currently changes runtime config, graph construction, CLI flags, eval runner, provider metadata, tests, docs, and DeepSeek smoke cases.
+- Active docs are grouped under `docs/engineering/`, `docs/handoff/`, `docs/product/`, and `docs/visual/`.
+- Runnable eval cases are grouped under `eval_cases/pipeline/`, `eval_cases/mentor/`, `eval_cases/interview/`, and `eval_cases/deepseek/`.
 - Local secrets exist as `.env` and `api-key`; they are intentionally ignored and must not be committed.
 - Generated artifacts should stay under `.tmp/`, `output_tmp/`, or `output/`.
 - Visual baseline at `tests/visual/baseline/` is protected and must not be cleaned automatically.
@@ -45,7 +47,7 @@ Result: `44 passed`. There is a known pytest cache warning on Windows because `.
 DeepSeek online smoke timed out after 180 seconds:
 
 ```powershell
-python -m ai_talent eval run --cases eval_cases\deepseek_smoke_cases.json --output output_tmp\deepseek_smoke_eval.json
+python -m ai_talent eval run --cases eval_cases\deepseek\deepseek_smoke_cases.json --output output_tmp\deepseek_smoke_eval.json
 ```
 
 The previous observed provider failure before normalization was schema shape drift in profile extraction, where DeepSeek returned `highlight_candidates` as strings instead of dictionaries. A payload normalizer has been added in `ai_talent/services/llm.py`, but the online smoke has not completed successfully yet.
@@ -69,16 +71,16 @@ Offline regression:
 
 ```powershell
 python -m pytest tests -q
-python -m ai_talent eval run --cases eval_cases\workflow_cases.json --output output_tmp\workflow_eval.json
-python -m ai_talent eval run --cases eval_cases\full_pipeline_cases.json --output output_tmp\full_pipeline_eval.json
-python -m ai_talent eval run --cases eval_cases\mentor_matching_cases.json --output output_tmp\mentor_matching_eval.json
-python -m ai_talent eval run --cases eval_cases\product_workflow_cases.json --output output_tmp\product_workflow_eval.json
+python -m ai_talent eval run --cases eval_cases\pipeline\workflow_cases.json --output output_tmp\workflow_eval.json
+python -m ai_talent eval run --cases eval_cases\pipeline\full_pipeline_cases.json --output output_tmp\full_pipeline_eval.json
+python -m ai_talent eval run --cases eval_cases\mentor\mentor_matching_cases.json --output output_tmp\mentor_matching_eval.json
+python -m ai_talent eval run --cases eval_cases\pipeline\product_workflow_cases.json --output output_tmp\product_workflow_eval.json
 ```
 
 DeepSeek smoke:
 
 ```powershell
-python -m ai_talent eval run --cases eval_cases\deepseek_smoke_cases.json --output output_tmp\deepseek_smoke_eval.json
+python -m ai_talent eval run --cases eval_cases\deepseek\deepseek_smoke_cases.json --output output_tmp\deepseek_smoke_eval.json
 ```
 
 Visual check if report/poster output changes:
@@ -104,7 +106,7 @@ python -m ai_talent workspace clean --apply
 - `ai_talent/runtime/state.py`: workflow state metadata.
 - `ai_talent/cli.py`: CLI default mode and fallback flag.
 - `ai_talent/eval/runner.py`: eval failure handling.
-- `eval_cases/deepseek_smoke_cases.json`: online smoke cases.
+- `eval_cases/deepseek/deepseek_smoke_cases.json`: online smoke cases.
 
 ## Acceptance Criteria
 

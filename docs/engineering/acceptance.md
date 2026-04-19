@@ -4,7 +4,7 @@ This document defines how the current 0-1 prototype is accepted.
 
 The acceptance baseline comes from:
 
-- [docs/ai-talent-evaluation-plan.md](./ai-talent-evaluation-plan.md)
+- [docs/engineering/ai-talent-evaluation-plan.md](./ai-talent-evaluation-plan.md)
 - the current mainline schemas in `ai_talent/schemas/`
 - the runnable eval assets in `eval_cases/`
 
@@ -92,7 +92,7 @@ DeepSeek acceptance is fail-visible:
 - provider, JSON, or schema failures must be reported as errors
 - fallback to `rule` packets is allowed only when explicitly enabled
 - workflow results must expose provider metadata, stage warnings, stage errors, and whether fallback was used
-- online DeepSeek smoke cases live in `eval_cases/deepseek_smoke_cases.json`
+- online DeepSeek smoke cases live in `eval_cases/deepseek/deepseek_smoke_cases.json`
 
 ## What Counts As Accepted
 

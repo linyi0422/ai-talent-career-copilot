@@ -13,7 +13,7 @@ from ai_talent.eval_runner import run_eval_cases
 
 
 def main() -> None:
-    case_path = Path(__file__).resolve().parent.parent / "eval_cases" / "workflow_cases.json"
+    case_path = Path(__file__).resolve().parent.parent / "eval_cases" / "pipeline" / "workflow_cases.json"
     results = run_eval_cases(case_path)
     print(json.dumps([item.model_dump() for item in results], ensure_ascii=False, indent=2))
 

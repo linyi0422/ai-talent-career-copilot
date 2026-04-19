@@ -158,17 +158,17 @@ Allowed `required_packets`:
 
 The current `eval_cases/` directory keeps these mainline assets:
 
-- `workflow_cases.json`
+- `pipeline/workflow_cases.json`
   - answers-driven happy-path workflow cases
-- `product_workflow_cases.json`
+- `pipeline/product_workflow_cases.json`
   - profile-packet-driven workflow-only cases
-- `mentor_matching_cases.json`
+- `mentor/mentor_matching_cases.json`
   - mentor-matching-specific cases
-- `multi_turn_drift_cases.json`
+- `interview/multi_turn_drift_cases.json`
   - multi-turn interview drift, conflict, and distractor cases
-- `full_pipeline_cases.json`
+- `pipeline/full_pipeline_cases.json`
   - end-to-end smoke cases from answers to report-ready workflow output
-- `deepseek_smoke_cases.json`
+- `deepseek/deepseek_smoke_cases.json`
   - online DeepSeek mainline smoke cases; require `DEEPSEEK_API_KEY`
 
 ## Trusted Sources
@@ -176,7 +176,7 @@ The current `eval_cases/` directory keeps these mainline assets:
 The current mainline sources of truth are:
 
 - product contract: this document
-- engineering structure: `docs/architecture.md`
+- engineering structure: `docs/engineering/architecture.md`
 - runnable eval assets: `eval_cases/`
-- acceptance summary: `docs/acceptance.md`
+- acceptance summary: `docs/engineering/acceptance.md`
 - historical backup: `legacy_backup/`

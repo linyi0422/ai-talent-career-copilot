@@ -10,7 +10,7 @@ The prototype must run the full chain:
 
 The primary operator surface is **core engine + CLI**. The primary product artifact is a **shareable poster image**. We are intentionally optimizing for a founder-usable 0-1 prototype that is small, structurally correct, and not throwaway.
 
-Acceptance for this prototype follows the product contract and engineering requirements in [docs/ai-talent-evaluation-plan.md](./docs/ai-talent-evaluation-plan.md), summarized in [docs/acceptance.md](./docs/acceptance.md). Poster rendering is part of the current mainline contract, while detailed visual quality remains outside the T1-T9 structural evaluation gates.
+Acceptance for this prototype follows the product contract and engineering requirements in [docs/engineering/ai-talent-evaluation-plan.md](../engineering/ai-talent-evaluation-plan.md), summarized in [docs/engineering/acceptance.md](../engineering/acceptance.md). Poster rendering is part of the current mainline contract, while detailed visual quality remains outside the T1-T9 structural evaluation gates.
 
 ## Design Principles
 

@@ -48,7 +48,7 @@ def test_load_eval_cases_rejects_legacy_required_packets(tmp_path) -> None:
 
 
 def test_deepseek_smoke_cases_are_valid() -> None:
-    cases = load_eval_cases("eval_cases/deepseek_smoke_cases.json")
+    cases = load_eval_cases("eval_cases/deepseek/deepseek_smoke_cases.json")
 
     assert cases
     assert all(case.profile_llm_mode == "deepseek" for case in cases)

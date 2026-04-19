@@ -12,7 +12,7 @@ The engineering principles are:
 - shared services isolated from graph nodes
 - reporting and evaluation kept out of graph modules
 
-The product contract lives in `docs/ai-talent-evaluation-plan.md`. Historical assets that predate this structure are archived in `legacy_backup/`.
+The product contract lives in `docs/engineering/ai-talent-evaluation-plan.md`. Historical assets that predate this structure are archived in `legacy_backup/`.
 
 ## Main Layers
 
@@ -20,10 +20,10 @@ The product contract lives in `docs/ai-talent-evaluation-plan.md`. Historical as
 
 Owns LangGraph state machines and node orchestration.
 
-- [profile_interview.py](../ai_talent/graphs/profile_interview.py)
+- [profile_interview.py](../../ai_talent/graphs/profile_interview.py)
   - human-in-the-loop interview graph
   - uses `interrupt()` / `Command(resume=...)`
-- [talent_workflow.py](../ai_talent/graphs/talent_workflow.py)
+- [talent_workflow.py](../../ai_talent/graphs/talent_workflow.py)
   - workflow graph for intake, narrative, workplace, creator, and mentor matching
 
 ### `ai_talent/schemas`

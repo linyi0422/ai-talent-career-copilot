@@ -2,9 +2,9 @@
 
 AI-Talent is a graph-first LangGraph backend for turning a multi-turn profile interview into a structured talent workflow and a final talent report.
 
-The product contract lives in [docs/ai-talent-evaluation-plan.md](docs/ai-talent-evaluation-plan.md). The codebase is organized around LangGraph execution, stable schemas, and thin services. Engineering structure is documented separately in [docs/architecture.md](docs/architecture.md).
+The product contract lives in [docs/engineering/ai-talent-evaluation-plan.md](docs/engineering/ai-talent-evaluation-plan.md). The codebase is organized around LangGraph execution, stable schemas, and thin services. Engineering structure is documented separately in [docs/engineering/architecture.md](docs/engineering/architecture.md).
 
-Current prototype acceptance is summarized in [docs/acceptance.md](docs/acceptance.md). The evaluation plan is the source of truth for acceptance; poster rendering is part of the current mainline contract and is evaluated as the final display-stage output derived from `AITalentReport`.
+Current prototype acceptance is summarized in [docs/engineering/acceptance.md](docs/engineering/acceptance.md). The evaluation plan is the source of truth for acceptance; poster rendering is part of the current mainline contract and is evaluated as the final display-stage output derived from `AITalentReport`.
 
 ## Main Graphs
 
@@ -42,6 +42,23 @@ ai_talent/
   cli.py
 ```
 
+## Workspace Layout
+
+Detailed documentation navigation lives in [docs/README.md](docs/README.md). Eval case ownership lives in [eval_cases/README.md](eval_cases/README.md).
+
+```text
+docs/
+  engineering/  # architecture, acceptance, evaluation contract
+  handoff/      # high-density context for new agent sessions
+  product/      # PRD, design direction, prototype plan
+  visual/       # visual regression and rendering notes
+eval_cases/
+  pipeline/     # workflow, product workflow, full pipeline cases
+  mentor/       # mentor matching regression cases
+  interview/    # multi-turn interview drift cases
+  deepseek/     # online provider smoke cases
+```
+
 ## Install
 
 ```powershell
@@ -67,13 +84,13 @@ python -m ai_talent workflow run --input output/profile_packet.json --output out
 Run eval cases:
 
 ```powershell
-python -m ai_talent eval run --cases eval_cases/workflow_cases.json --output output/eval.json
+python -m ai_talent eval run --cases eval_cases/pipeline/workflow_cases.json --output output/eval.json
 ```
 
 Run the online DeepSeek smoke gate:
 
 ```powershell
-python -m ai_talent eval run --cases eval_cases/deepseek_smoke_cases.json --output output/deepseek-smoke.json
+python -m ai_talent eval run --cases eval_cases/deepseek/deepseek_smoke_cases.json --output output/deepseek-smoke.json
 ```
 
 Render a PDF:
@@ -119,5 +136,5 @@ python -m pytest tests -q
 - Use `.env.example` as the local DeepSeek credential template.
 - Provider fallback is explicit only: pass `--allow-provider-fallback` when you want DeepSeek failures to fall back to deterministic rule packets.
 - `legacy_backup/README.md` archives the pre-graph-first eval assets and docs for reference only.
-- `docs/architecture.md` explains the engineering structure.
-- `docs/visual-regression.md` explains the visual regression harness and baseline flow.
+- `docs/engineering/architecture.md` explains the engineering structure.
+- `docs/visual/visual-regression.md` explains the visual regression harness and baseline flow.

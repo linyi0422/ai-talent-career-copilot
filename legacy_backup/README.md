@@ -13,4 +13,4 @@ How to use it:
 
 - treat these files as historical reference
 - do not use them as the source of truth for the current mainline
-- use `docs/ai-talent-evaluation-plan.md` and `eval_cases/` at the repo root for the active contract
+- use `docs/engineering/ai-talent-evaluation-plan.md` and `eval_cases/` for the active contract

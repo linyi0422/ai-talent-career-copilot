@@ -46,7 +46,7 @@ def run_full_pipeline(case: dict) -> dict:
 
 
 def main() -> None:
-    case_path = ROOT / "eval_cases" / "full_pipeline_cases.json"
+    case_path = ROOT / "eval_cases" / "pipeline" / "full_pipeline_cases.json"
     cases = load_cases(case_path)
 
     output_dir = ROOT / "output"
