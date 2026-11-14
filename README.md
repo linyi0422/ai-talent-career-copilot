@@ -6,6 +6,18 @@ The product contract lives in [docs/ai-talent-evaluation-plan.md](docs/ai-talent
 
 Current prototype acceptance is summarized in [docs/acceptance.md](docs/acceptance.md). The evaluation plan is the source of truth for acceptance; poster rendering is part of the current mainline contract and is evaluated as the final display-stage output derived from `AITalentReport`.
 
+## Start here
+
+| Goal | Entry point |
+| --- | --- |
+| Understand the workflow | [Architecture](docs/architecture.md) |
+| Review the product contract | [Evaluation plan](docs/ai-talent-evaluation-plan.md) |
+| Understand acceptance requirements | [Acceptance baseline](docs/acceptance.md) |
+| Inspect executable behavior | [CLI](ai_talent/cli.py) · [Graph tests](tests/graphs/) |
+| Review visual checks | [Visual regression](docs/visual-regression.md) |
+
+**Status:** a graph-first prototype. Acceptance requirements describe what must pass; they are not a claim that every current online case has passed. Offline rule behavior, live DeepSeek behavior, and rendered artifacts need separate verification.
+
 ## Main Graphs
 
 - `profile_interview`
@@ -44,11 +56,26 @@ ai_talent/
 
 ## Install
 
+Requires Python 3.11 or later. Clone this repository and enter its directory before creating the environment.
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e .
 ```
+
+## Try the offline path first
+
+After installation, these commands explicitly select the deterministic `rule` provider and do not need a model API key:
+
+```powershell
+python -m ai_talent interview demo --llm-mode rule --output output/profile_packet.json
+python -m ai_talent workflow run --llm-mode rule --input output/profile_packet.json --output output/workflow.json
+python -m ai_talent health workflow --input output/workflow.json
+python -m ai_talent report poster --input output/workflow.json --output output/poster.svg
+```
+
+The first command is interactive. This path demonstrates the interview, packet flow and report rendering; it does not establish live-model quality. For the DeepSeek path below, configure credentials locally using `.env.example`. Never commit credentials or real interview data.
 
 ## CLI
 
@@ -93,7 +120,6 @@ Render visual regression snapshots:
 
 ```powershell
 python -m ai_talent visual render
-python -m ai_talent visual accept
 ```
 
 Inspect or clean generated workspace artifacts:
@@ -104,11 +130,14 @@ python -m ai_talent workspace clean
 python -m ai_talent workspace clean --apply
 ```
 
+Only accept visual baselines after reviewing the rendered snapshots; see [the visual regression guide](docs/visual-regression.md).
+
 ## Development
 
-Run tests:
+Install the test runner and run tests:
 
 ```powershell
+python -m pip install pytest
 python -m pytest tests -q
 ```
 
